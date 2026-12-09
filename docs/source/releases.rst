@@ -47,6 +47,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
+-   Fix loss of Pyomo domain-implied bounds during automatic decomposition
+    (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
