@@ -1541,7 +1541,7 @@ class BendersSolver:
         # ------ Update Upper Bound ------
 
         estimator_vals = self.master_problem.get_estimator_values()
-        if isinstance(self.sub_problem, SubProblem) or not self.params.multi_opti_cut:
+        if not isinstance(self.sub_problem, SubProblems) or not self.params.multi_opti_cut:
             # Deterministic problem, or stochastic problem with a single estimator
             estimator = self.master_problem.estimators[0]
             theta = estimator_vals[estimator]
@@ -1610,7 +1610,7 @@ class BendersSolver:
         self.__solve_started = True
 
         # Add estimators to the master problem
-        if isinstance(self.sub_problem, SubProblem) or not self.params.multi_opti_cut:
+        if not isinstance(self.sub_problem, SubProblems) or not self.params.multi_opti_cut:
             # Deterministic problem, or stochastic problem with a single estimator
             self.master_problem._add_estimators(lb=self.params.theta_lb)
         else:
