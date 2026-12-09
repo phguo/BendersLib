@@ -57,6 +57,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
 -   Fix propagation of parallel subproblem exceptions after early infeasibility
     (`#54 <https://github.com/phguo/BendersLib/pull/54>`_).
+-   Fix handling of single Pyomo subproblem models
+    (`#55 <https://github.com/phguo/BendersLib/pull/55>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------

@@ -1460,7 +1460,8 @@ class BendersSolver:
         params = params if params is not None else BendersParams()
         master_problem = MasterProblem(master_solver(master_model))
 
-        if isinstance(sub_model, Iterable):
+        # Pyomo models are iterable over components, but represent a single subproblem.
+        if isinstance(sub_model, Iterable) and not callable(getattr(sub_model, "component_data_objects", None)):
             # if len(sub_model) > 1:
             sub_problem = (SubProblem(sub_solver(sub)) for sub in sub_model)
             sub_problem = SubProblems(sub_problem, prob=prob)
