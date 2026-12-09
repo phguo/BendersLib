@@ -63,7 +63,7 @@ v0.6.1 (Beta) - 2026-12-09
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
 
-This release introduces Oracle Mode, which combines custom subproblem solving
+This release introduces :ref:`Oracle Mode <manual_oracle>`, which combines custom subproblem solving
 and cut generation in a single interface.
 
 **Added**
