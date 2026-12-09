@@ -51,6 +51,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#50 <https://github.com/phguo/BendersLib/pull/50>`_).
 -   Fix loss of Pyomo domain-implied bounds during automatic decomposition
     (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
+-   Fix automatic CPLEX decomposition of unnamed linear constraints
+    (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------

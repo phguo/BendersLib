@@ -277,19 +277,19 @@ class Cplex(SolverBase):
         non_master_vars = list(set(master.variables.get_names()) - set(master_vars))
 
         # Remove constraints that contains non-master variables
-        _cons_to_remove_name = []
-        constrs = master.linear_constraints.get_names()
+        _cons_to_remove_idx = []
+        constr_indices = range(master.linear_constraints.get_num())
 
-        for constr_name in constrs:
-            row = master.linear_constraints.get_rows(constr_name)
+        for constr_idx in constr_indices:
+            row = master.linear_constraints.get_rows(constr_idx)
             for var_idx in row.ind:
                 var_name = master.variables.get_names(var_idx)
                 if var_name in non_master_vars:
-                    _cons_to_remove_name.append(constr_name)
+                    _cons_to_remove_idx.append(constr_idx)
                     break
 
         # Execute removal
-        master.linear_constraints.delete(_cons_to_remove_name)
+        master.linear_constraints.delete(_cons_to_remove_idx)
 
         # Remove non-master variables & remove them from objective (will be handled automatically)
         master.variables.delete(non_master_vars)
@@ -308,11 +308,11 @@ class Cplex(SolverBase):
             sub.objective.set_linear(var_name, 0.0)
 
         # Remove constraints that contains only master variables
-        _cons_to_remove_name = []
-        constrs = sub.linear_constraints.get_names()
+        _cons_to_remove_idx = []
+        constr_indices = range(sub.linear_constraints.get_num())
 
-        for constr_name in constrs:
-            row = sub.linear_constraints.get_rows(constr_name)
+        for constr_idx in constr_indices:
+            row = sub.linear_constraints.get_rows(constr_idx)
             only_master_vars = True
             for var_idx in row.ind:
                 var_name = sub.variables.get_names(var_idx)
@@ -320,10 +320,10 @@ class Cplex(SolverBase):
                     only_master_vars = False
                     break
             if only_master_vars:
-                _cons_to_remove_name.append(constr_name)
+                _cons_to_remove_idx.append(constr_idx)
 
         # Execute removal
-        sub.linear_constraints.delete(_cons_to_remove_name)
+        sub.linear_constraints.delete(_cons_to_remove_idx)
 
         return sub
 
