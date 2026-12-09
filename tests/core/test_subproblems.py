@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
-from unittest.mock import Mock
+from threading import Event
+from unittest.mock import Mock, patch
 
 import pytest
 
-from benderslib import SubProblems
+from benderslib import BendersParams, CST, SubProblems
 from benderslib.errors import MismatchedProbabilityError
 
 
@@ -39,3 +40,33 @@ def test_weights_are_copied():
     prob.clear()
     assert subs.prob == [2, 1]
     assert subs.get_obj() == pytest.approx(13.0)
+
+
+def test_exception_after_first_infeasible_is_propagated():
+    started = Event()
+    first = Mock()
+    second = Mock()
+
+    def infeasible():
+        assert started.wait(5)
+        first.status = CST.INFEASIBLE
+
+    def failing():
+        started.set()
+        raise RuntimeError("second subproblem failed")
+
+    first.solve.side_effect = infeasible
+    second.solve.side_effect = failing
+    subs = SubProblems([first, second], params=BendersParams(parallel_threads=2))
+    with patch('benderslib.core.as_completed', side_effect=lambda futures: iter(futures)):
+        with pytest.raises(RuntimeError, match="second subproblem failed"):
+            subs.prl_solve()
+
+
+def test_parallel_success():
+    subs = SubProblems(
+        [Mock(status=CST.OPTIMAL), Mock(status=CST.OPTIMAL)],
+        params=BendersParams(parallel_threads=2),
+    )
+    subs.prl_solve()
+    assert subs.status == CST.OPTIMAL

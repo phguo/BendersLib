@@ -54,6 +54,9 @@ v0.6.1 (Beta) - Forthcoming
 -   Fix automatic CPLEX decomposition of unnamed linear constraints
     (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
 
+-   Fix propagation of parallel subproblem exceptions after early infeasibility
+    (`#54 <https://github.com/phguo/BendersLib/pull/54>`_).
+
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
 
