@@ -47,7 +47,7 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
--   Fix empty scenario collection handling by raising ``EmptySubProblemsError``
+-   Fix empty scenario collection handling
     (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
 
 v0.6.0 (Beta) - 2026-11-08
