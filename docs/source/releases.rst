@@ -49,6 +49,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
 -   Fix CP-SAT objective sense validation for integer and floating-point objectives
     (`#50 <https://github.com/phguo/BendersLib/pull/50>`_).
+-   Fix loss of Pyomo domain-implied bounds during automatic decomposition
+    (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
