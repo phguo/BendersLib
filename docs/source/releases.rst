@@ -47,6 +47,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
+-   Fix CP-SAT objective sense validation for integer and floating-point objectives
+    (`#50 <https://github.com/phguo/BendersLib/pull/50>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
