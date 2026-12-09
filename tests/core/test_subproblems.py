@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from benderslib import BendersParams, CST, SubProblems
+from benderslib import BendersParams, BendersSolver, CST, SubProblem, SubProblems
 from benderslib.errors import BendersSubError, EmptySubProblemsError, MismatchedProbabilityError
 
 
@@ -69,7 +69,7 @@ def test_subproblem_model_dispatch(collection):
     assert factory.call_count == len(models)
     assert all(call.args[0] is native for call, native in zip(factory.call_args_list, models))
 
-    
+
 @pytest.mark.parametrize("prob", [None, []])
 def test_empty_scenarios_rejected(prob):
     with pytest.raises(EmptySubProblemsError) as exc_info:
