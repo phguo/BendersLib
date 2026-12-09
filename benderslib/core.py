@@ -925,6 +925,9 @@ class SubProblems:
                     executor.shutdown(wait=False, cancel_futures=True)
                     break
 
+        for future in futures:
+            if not future.cancelled():
+                future.result()
         self.__update_status()
 
 
