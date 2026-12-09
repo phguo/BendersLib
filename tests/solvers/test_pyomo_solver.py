@@ -101,3 +101,24 @@ class TestPyomo(BaseTestSolver):
     def test_unbounded_solution(self, unbounded_solver_instance):
         if unbounded_solver_instance._Pyomo__solver_name == 'glpk':
             pytest.skip("GLPK returns unexpected status 'other'.")
+
+
+@pytest.mark.skipif(not pyomo_available, reason="Pyomo is not installed")
+@pytest.mark.parametrize("domain,bounds", [
+    (pyo.Binary, (0, 1)),
+    (pyo.NonNegativeReals, (0, None)),
+    (pyo.NonNegativeIntegers, (0, None)),
+] if pyomo_available else [])
+def test_domain_bounds_survive(domain, bounds):
+    model = pyo.ConcreteModel()
+    model.x = pyo.Var(domain=domain)
+    model.y = pyo.Var(domain=pyo.NonNegativeReals)
+    model.obj = pyo.Objective(expr=model.x + model.y)
+    model.c = pyo.Constraint(expr=model.x + model.y >= 1)
+
+    sub = Pyomo.make_sub_problem(model, ["x"])
+
+    assert sub.x.bounds == bounds
+    assert sub.x.domain is pyo.Reals
+    assert model.x.domain is domain
+    Pyomo(sub, "gurobi_direct")

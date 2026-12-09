@@ -78,7 +78,10 @@ class Ortools(SolverCPBase):
         self.__sense_to_minimize()
 
     def __sense_to_minimize(self):
-        if self.model.Proto().objective.scaling_factor == -1.0:
+        proto = self.model.Proto()
+        integer_max = proto.has_objective() and proto.objective.scaling_factor == -1.0
+        float_max = proto.has_floating_point_objective() and proto.floating_point_objective.maximize
+        if integer_max or float_max:
             raise BendersNotImplementedError("BendersLib currently only supports minimization problems.")
 
     def __setup_model(self, solver_options: dict = None):
