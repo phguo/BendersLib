@@ -20,7 +20,7 @@ from .utils import normalize_cut
 from .errors import (
     BendersSolverError, UnboundedMasterError, UnexpectedMasterStatusError,
     UnexpectedSubStatusError, UnsupportedCutError, MismatchedProbabilityError,
-    ReservedVariableNameError,
+    ReservedVariableNameError, EmptySubProblemsError,
 )
 
 
@@ -772,6 +772,8 @@ class SubProblems:
             params: BendersParams | None = None
     ):
         self.sub_problems = list(sub_problems)
+        if not self.sub_problems:
+            raise EmptySubProblemsError()
         """A list of :class:`SubProblem` or :class:`LogicBasedSubProblem` instances."""
         self.prob = [1.0 / len(self.sub_problems)] * len(self.sub_problems) if prob is None else list(prob)
         """A list of probabilities (weights) associated with subproblem. If ``None``, equal weights are assumed."""
