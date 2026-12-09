@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from benderslib import BendersParams, CST, SubProblems
-from benderslib.errors import MismatchedProbabilityError
+from benderslib.errors import BendersSubError, EmptySubProblemsError, MismatchedProbabilityError
 
 
 def scenarios():
@@ -40,6 +40,14 @@ def test_weights_are_copied():
     prob.clear()
     assert subs.prob == [2, 1]
     assert subs.get_obj() == pytest.approx(13.0)
+
+
+@pytest.mark.parametrize("prob", [None, []])
+def test_empty_scenarios_rejected(prob):
+    with pytest.raises(EmptySubProblemsError) as exc_info:
+        SubProblems(iter([]), prob=prob)
+    assert isinstance(exc_info.value, BendersSubError)
+    assert exc_info.value.code == 4002
 
 
 def test_exception_after_first_infeasible_is_propagated():

@@ -53,7 +53,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
 -   Fix automatic CPLEX decomposition of unnamed linear constraints
     (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
-
+-   Fix empty scenario collection handling
+    (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
 -   Fix propagation of parallel subproblem exceptions after early infeasibility
     (`#54 <https://github.com/phguo/BendersLib/pull/54>`_).
 
