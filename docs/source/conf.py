@@ -3,6 +3,8 @@
 import pathlib
 import sys
 
+from docutils import nodes
+
 sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix())
 
 # Configuration file for the Sphinx documentation builder.
@@ -255,6 +257,17 @@ sitemap_url_scheme = "{link}"
 #     # "path_to_docs": "docs/",
 #     "show_toc_level": 5,
 # }
+
+
+def remove_github_only(app, doctree):
+    # GitHub renders these notices; published documentation omits them.
+    for node in list(doctree.findall(nodes.container)):
+        if 'github-only' in node['classes']:
+            node.parent.remove(node)
+
+
+def setup(app):
+    app.connect('doctree-read', remove_github_only)
 
 
 # def skip_mangled_private_members(app, what, name, obj, skip, options):

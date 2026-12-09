@@ -12,6 +12,19 @@ Release Notes
     - **Major version zero (0.y.z) is for beta releases. Anything may change at any time.
       The public API should not be considered stable till version 1.y.z.**
 
+v0.6.2 (Beta) - Forthcoming
+------------------------------------
+
+**Added**
+
+-   [docs] Add GitHub-only notices linking to rendered example galleries
+    (`#58 <https://github.com/phguo/BendersLib/pull/58>`_).
+
+**Changed**
+
+-   [docs] Link Oracle Mode in the v0.6.0 release introduction
+    (`#57 <https://github.com/phguo/BendersLib/pull/57>`_).
+
 v0.6.1 (Beta) - 2026-12-09
 ------------------------------------
 
