@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from benderslib import SubProblems
+from benderslib import BendersParams, CST, SubProblems
 from benderslib.errors import BendersSubError, EmptySubProblemsError, MismatchedProbabilityError
 
 
