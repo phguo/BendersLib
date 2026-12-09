@@ -31,8 +31,6 @@ v0.6.1 (Beta) - Forthcoming
 
 **Fixed**
 
--   Fix automatic CPLEX decomposition of unnamed linear constraints
-    (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
 -   Fix handling of unbounded master relaxations by raising an error
     (`#39 <https://github.com/phguo/BendersLib/pull/39>`_).
 -   Fix scenario weight count validation and estimator weights in Pyomo
@@ -49,6 +47,8 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
+-   Fix automatic CPLEX decomposition of unnamed linear constraints
+    (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
