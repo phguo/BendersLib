@@ -47,6 +47,12 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
+-   Fix CP-SAT objective sense validation for integer and floating-point objectives
+    (`#50 <https://github.com/phguo/BendersLib/pull/50>`_).
+-   Fix loss of Pyomo domain-implied bounds during automatic decomposition
+    (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
+-   Fix automatic CPLEX decomposition of unnamed linear constraints
+    (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
 -   Fix empty scenario collection handling
     (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
 

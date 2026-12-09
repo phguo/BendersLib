@@ -4,6 +4,8 @@
 
 import pytest
 from .test_solver_base import BaseTestCPSolver
+from benderslib import CST
+from benderslib.errors import BendersNotImplementedError
 
 try:
     from ortools.linear_solver import pywraplp
@@ -85,3 +87,26 @@ class TestOrtools(BaseTestCPSolver):
         }
 
         return Ortools(model, vars_map, cons_vars)
+
+    @pytest.mark.parametrize('coefficient', [1, 0.5])
+    def test_maximize_rejected(self, coefficient):
+        from ortools.sat.python import cp_model
+
+        model = cp_model.CpModel()
+        x = model.new_int_var(0, 3, 'x')
+        model.maximize(coefficient * x)
+        with pytest.raises(BendersNotImplementedError):
+            Ortools(model, {'x': x})
+
+    @pytest.mark.parametrize('coefficient', [None, 1, 0.5])
+    def test_minimize_and_satisfaction(self, coefficient):
+        from ortools.sat.python import cp_model
+
+        model = cp_model.CpModel()
+        x = model.new_int_var(1, 3, 'x')
+        if coefficient is not None:
+            model.minimize(coefficient * x)
+        solver = Ortools(model, {'x': x})
+        solver.solve()
+        assert solver.status == CST.OPTIMAL
+        assert solver.get_obj() == pytest.approx(0 if coefficient is None else coefficient)

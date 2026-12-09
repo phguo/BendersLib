@@ -342,7 +342,10 @@ class Pyomo(SolverBase):
         for var_name in master_vars:
             var = sub.find_component(var_name)
             # Set potentially binary/integer master variables to continuous for obtaining duals
+            bounds = var.bounds
             var.domain = pyo.Reals
+            var.setlb(bounds[0])
+            var.setub(bounds[1])
 
         # Remove master variables from objective (ONLY handle linear case)
         obj = next(sub.component_data_objects(Objective, active=True))
