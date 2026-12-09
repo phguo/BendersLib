@@ -56,6 +56,9 @@ v0.6.1 (Beta) - Forthcoming
 -   Fix empty scenario collection handling
     (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
 
+-   Fix propagation of parallel subproblem exceptions after early infeasibility
+    (`#54 <https://github.com/phguo/BendersLib/pull/54>`_).
+
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
 
