@@ -29,6 +29,11 @@ v0.6.2 (Beta) - Forthcoming
 -   [docs] Link Oracle Mode in the v0.6.0 release introduction
     (`#57 <https://github.com/phguo/BendersLib/pull/57>`_).
 
+**Fixed**
+
+-   Remove the Python version upper bound from the COPT optional dependency
+    (`#62 <https://github.com/phguo/BendersLib/pull/62>`_).
+
 v0.6.1 (Beta) - 2026-12-09
 ------------------------------------
 
