@@ -31,7 +31,7 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
--   Remove the Python version upper bound from the COPT optional dependency
+-   Fix COPT dependency being skipped on Python 3.15+
     (`#62 <https://github.com/phguo/BendersLib/pull/62>`_).
 
 v0.6.1 (Beta) - 2026-12-09
