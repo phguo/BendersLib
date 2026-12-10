@@ -303,7 +303,8 @@ Examining how it inherits from :class:`SolverBase` and implements the required m
 and effective template for creating your own custom solver.
 
 **Contributing solver interfaces to BendersLib is welcome!**
-See :doc:`contribution` for how to contribute your custom solver interface to the official repository.
+See the `contributing guide <https://github.com/phguo/BendersLib/blob/develop/CONTRIBUTING.md>`_ for
+how to contribute your custom solver interface to the official repository.
 
 ====
 
