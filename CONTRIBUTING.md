@@ -117,7 +117,7 @@ Follow [Conventional Branch](https://conventionalbranch.org/) using `<type>/<des
 
 | Prefix | Purpose | Example |
 | --- | --- | --- |
-| `feature/` | New features | `feature/add-solver-interface` |
+| `feat/` | New features | `feat/add-solver-interface` |
 | `fix/` | Bug fixes | `fix/handle-empty-cuts` |
 | `docs/` | Documentation | `docs/update-contributing-guide` |
 | `chore/` | Maintenance | `chore/update-dependencies` |
