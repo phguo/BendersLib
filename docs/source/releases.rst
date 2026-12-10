@@ -22,6 +22,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [docs] Move and expand the contributing guide in CONTRIBUTING.md
+    (`#60 <https://github.com/phguo/BendersLib/pull/60>`_).
 -   [docs] Link example source buttons to local Python scripts
     (`#59 <https://github.com/phguo/BendersLib/pull/59>`_).
 -   [docs] Link Oracle Mode in the v0.6.0 release introduction
