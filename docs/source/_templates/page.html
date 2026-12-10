@@ -1,0 +1,10 @@
+{% extends "!page.html" %}
+
+{% block footer %}
+  {% set years, name = copyright.split(" ", 1) %}
+  {% set original %}Copyright &#169; {{ copyright|e }}{% endset %}
+  {% set linked %}Copyright &#169; {{ years|e }} <a href="https://guo.ph">{{ name|e }}</a>{% endset %}
+  {{ super()|replace(original, linked)
+            |replace('Made with ', '')
+            |replace('<a href="https://github.com/pradyunsg/furo">Furo</a>', '') }}
+{% endblock footer %}
