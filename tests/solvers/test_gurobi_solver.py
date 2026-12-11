@@ -38,3 +38,23 @@ class TestGurobi(BaseTestSolver):
     def unbounded_solver_instance(self):
         model = gp.read(UBD_LP_FILE)
         return Gurobi(model)
+
+    def test_get_extreme_ray_for_infeasible_qp(self):
+        with gp.Model() as model:
+            x = model.addVar(name="x")
+            model.addConstr(x >= 2)
+            model.addConstr(x <= 1)
+            model.setObjective(x * x + 3 * x + 7)
+            solver = Gurobi(model)
+            solver.solve()
+            assert model.Status == gp.GRB.INFEASIBLE
+
+            ray = solver.get_extreme_ray()
+
+            assert len(ray) == 2
+            assert ray[0] < 0 < ray[1]
+            assert sum(ray) == pytest.approx(0)
+            assert sum(dual * rhs for dual, rhs in zip(ray, solver.get_rhs())) < 0
+            assert model.IsQP
+            assert model.ObjCon == 7
+            assert model.Status == gp.GRB.INFEASIBLE
