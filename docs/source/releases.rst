@@ -33,6 +33,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix variable queries across solver backends to return an empty result for an
+    empty selection (`#66 <https://github.com/phguo/BendersLib/pull/66>`_).
 -   Fix single-subproblem estimators in multi-cut mode
     (`#63 <https://github.com/phguo/BendersLib/pull/63>`_).
 -   Fix COPT dependency being skipped on Python 3.15+
