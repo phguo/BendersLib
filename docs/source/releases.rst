@@ -31,6 +31,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix single-subproblem estimators in multi-cut mode
+    (`#63 <https://github.com/phguo/BendersLib/pull/63>`_).
 -   Fix COPT dependency being skipped on Python 3.15+
     (`#62 <https://github.com/phguo/BendersLib/pull/62>`_).
 
