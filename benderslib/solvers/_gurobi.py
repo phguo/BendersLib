@@ -114,26 +114,18 @@ class Gurobi(SolverBase):
             var.lb, var.ub = self._var_bounds.get(var_name, (0, GRB.INFINITY))
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars = vars or self._all_vars
+        vars = self._all_vars if vars is None else vars
         return {var_name: self.model.getVarByName(var_name).X for var_name in vars}
 
     def get_var_coefs(self, vars: list[str] | None = None) -> dict[str, list]:
-        # vars = vars or self._all_vars
-        # _all_cons = self.model.getConstrs()
-        # res = {v: [0.0] * len(_all_cons) for v in vars}
-        # for i, con in enumerate(_all_cons):
-        #     row = self.model.getRow(con)
-        #     for j in range(row.size()):
-        #         var = row.getVar(j)
-        #         if var.VarName in vars:
-        #             coef = row.getCoeff(j)
-        #             res[var.VarName][i] = coef
+        if vars == []:
+            return {}
 
         # More efficient for large model
         A_matrix = self.model.getA()
         model_vars = self.model.getVars()
         var_to_col_idx = {v.VarName: v.index for v in model_vars}
-        vars_to_process = vars or self._all_vars
+        vars_to_process = self._all_vars if vars is None else vars
         res = {}
         for v_name in vars_to_process:
             col_idx = var_to_col_idx.get(v_name)
@@ -253,7 +245,7 @@ class Gurobi(SolverBase):
         return bound if bound > -GRB.INFINITY else float('-inf')
 
     def _cb_get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars = vars or [v.VarName for v in self.model.getVars()]
+        vars = [v.VarName for v in self.model.getVars()] if vars is None else vars
 
         if self._callback_where == CST.INCUMBENT:
             vals = {n: self.model.cbGetSolution(self.model.getVarByName(n)) for n in vars}
