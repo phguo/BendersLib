@@ -142,12 +142,16 @@ class Cplex(SolverBase):
             self.model.variables.set_upper_bounds(var_name, ub)
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
+        if not vars_to_get:
+            return {}
         values = self.model.solution.get_values(vars_to_get)
         return dict(zip(vars_to_get, values))
 
     def get_var_coefs(self, vars: list[str] | None = None) -> dict[str, list]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
+        if not vars_to_get:
+            return {}
         num_constrs = self.model.linear_constraints.get_num()
         res = {v: [0.0] * num_constrs for v in vars_to_get}
         for i in range(num_constrs):
@@ -242,7 +246,9 @@ class Cplex(SolverBase):
         return bound if bound > -CPLEX_INFINITY else float('-inf')
 
     def _cb_get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars = vars or self._all_vars
+        vars = self._all_vars if vars is None else vars
+        if not vars:
+            return {}
         vals = self._callback_context.get_values(vars)
         res = dict(zip(vars, vals))
         return res

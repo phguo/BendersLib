@@ -164,13 +164,18 @@ class Scip(SolverBase):
             self.model.chgVarUb(var, ub)
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
+        if vars == []:
+            return {}
         all_var_values = self.model.getVarDict()
         if vars is not None:
             return {var_name: all_var_values[var_name] for var_name in vars}
         return all_var_values
 
     def get_var_coefs(self, vars: list[str] | None = None) -> dict[str, list]:
-        result = {vars: [] for vars in (vars or self._all_vars)}
+        vars_to_get = self._all_vars if vars is None else vars
+        if not vars_to_get:
+            return {}
+        result = {var: [] for var in vars_to_get}
 
         for cons in self._cons_map.values():
             var_coefs = self.model.getValsLinear(cons)
@@ -277,7 +282,7 @@ class Scip(SolverBase):
         return lb
 
     def _cb_get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
         sol = None  # consenfolp checks the current LP solution, not the incumbent.
 
         return {var: self.model.getSolVal(sol, self._vars_map[var]) for var in vars_to_get}

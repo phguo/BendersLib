@@ -136,12 +136,12 @@ class Copt(SolverBase):
             var.lb, var.ub = self._var_bounds.get(var_name, (0, COPT.INFINITY))
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
         return {var_name: self.model.getVarByName(var_name).x for var_name in vars_to_get}
 
     def get_var_coefs(self, vars: list[str] | None = None) -> dict[str, list]:
         res = {}
-        _vars = vars or self._all_vars
+        _vars = self._all_vars if vars is None else vars
 
         for v in _vars:
             var = self.model.getVarByName(v)
@@ -249,7 +249,7 @@ class Copt(SolverBase):
         return bound if bound > -COPT.INFINITY else float('-inf')
 
     def _cb_get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars = vars or [v.getName() for v in self.model.getVars()]
+        vars = [v.getName() for v in self.model.getVars()] if vars is None else vars
 
         if self._callback_where == CST.INCUMBENT:
             vals = {n: self.__copt_cb.getSolution(self.model.getVarByName(n)) for n in vars}

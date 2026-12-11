@@ -107,7 +107,7 @@ class Ortools(SolverCPBase):
         self.__copy_model()
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
         res = {var_name: self._solver.value(self._vars_map[var_name]) for var_name in vars_to_get}
         return res
 

@@ -33,6 +33,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix variable queries with empty selections
+    (`#66 <https://github.com/phguo/BendersLib/pull/66>`_).
 -   Fix Gurobi infeasible-QP ray extraction
     (`#64 <https://github.com/phguo/BendersLib/pull/64>`_).
 -   Fix single-subproblem estimators in multi-cut mode
