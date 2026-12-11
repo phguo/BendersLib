@@ -33,7 +33,7 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
--   Return no variables for empty selections
+-   Fix variable queries with empty selections
     (`#66 <https://github.com/phguo/BendersLib/pull/66>`_).
 -   Fix single-subproblem estimators in multi-cut mode
     (`#63 <https://github.com/phguo/BendersLib/pull/63>`_).
