@@ -24,6 +24,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Streamline test coverage workflow
+    (`#69 <https://github.com/phguo/BendersLib/pull/69>`_).
 -   [ci] Cancel outdated PR checks
     (`#68 <https://github.com/phguo/BendersLib/pull/68>`_).
 -   [docs] Move and expand the contributing guide in CONTRIBUTING.md

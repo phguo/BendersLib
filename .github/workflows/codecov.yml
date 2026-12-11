@@ -2,6 +2,7 @@ name: Test Coverage
 
 on:
   push:
+    branches: [develop, main]
   pull_request:
   workflow_dispatch:
 
@@ -25,6 +26,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Install dependencies
         run: |
@@ -46,14 +49,20 @@ jobs:
             sysctl -a | grep -E '^(hw\.(model|ncpu|memsize)|machdep\.cpu)'
           fi
 
+      - name: Run tests without coverage
+        if: matrix.python-version != '3.12'
+        run: pytest --no-cov --durations=20
+
       - name: Run tests and generate coverage report
-        run: |
-          pytest --cov=benderslib --cov-report=xml
+        if: matrix.python-version == '3.12'
+        run: pytest --cov=benderslib --cov-report=xml --durations=20
 
       - name: Rename coverage report
+        if: matrix.python-version == '3.12'
         run: mv coverage.xml coverage-${{ matrix.python-version }}.xml
 
       - name: Upload coverage report
+        if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report-${{ matrix.python-version }}
@@ -68,14 +77,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Download all coverage reports
+      - name: Download Python 3.12 coverage report
         uses: actions/download-artifact@v8
         with:
-          pattern: coverage-report-*
+          name: coverage-report-3.12
           path: coverage-reports
-          merge-multiple: true
 
-      - name: Upload merged coverage to Codecov
+      - name: Upload Python 3.12 coverage to Codecov
         uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
