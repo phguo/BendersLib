@@ -24,6 +24,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Cancel outdated PR checks
+    (`#68 <https://github.com/phguo/BendersLib/pull/68>`_).
 -   [docs] Move and expand the contributing guide in CONTRIBUTING.md
     (`#60 <https://github.com/phguo/BendersLib/pull/60>`_).
 -   [docs] Link example source buttons to local Python scripts
