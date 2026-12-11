@@ -30,5 +30,7 @@ jobs:
           python -m pip install -e ".[doc]"
 
       - name: Build documentation
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # Validate the build only; deployment is handled by Read the Docs.
         run: sphinx-build -W --keep-going -b html docs/source "$RUNNER_TEMP/docs-html"

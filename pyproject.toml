@@ -62,7 +62,7 @@ doc = [
     "sphinxcontrib-mermaid>=1.0.0",
     "sphinx_inline_tabs>=2025.12.21.14",
     "sphinx-tags>=0.4.0",
-    "sphinx_contributors>=0.2.7",
+    "sphinx_contributors>=0.3.0",
     "sphinx-sitemap>=2.9.0",
     "benderslib[plot]",
 ]
