@@ -155,7 +155,7 @@ class Gurobi(SolverBase):
             # FarkasDual can be obtained by solving a linear system with zero objective.
             _m = self.model.copy()
             _m.setObjective(0)
-            _m.computeIIS()
+            _m.optimize()
             return _m.FarkasDual
 
         else:
