@@ -24,6 +24,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Streamline test coverage workflow
+    (`#69 <https://github.com/phguo/BendersLib/pull/69>`_).
 -   [docs] Move and expand the contributing guide in CONTRIBUTING.md
     (`#60 <https://github.com/phguo/BendersLib/pull/60>`_).
 -   [docs] Link example source buttons to local Python scripts
