@@ -154,11 +154,13 @@ class Pyomo(SolverBase):
                 self.solver_factory.update_var(var)
 
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
         return {var_name: pyo.value(self.model.find_component(var_name)) for var_name in vars_to_get}
 
     def get_var_coefs(self, vars: list[str] | None = None) -> dict[str, list]:
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
+        if not vars_to_get:
+            return {}
         coefs = {v: [] for v in vars_to_get}
 
         cons = self.model.component_data_objects(Constraint, active=True)

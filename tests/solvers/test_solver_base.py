@@ -34,6 +34,7 @@ class BaseTestSolver:
     def test_get_var_values(self, solver_instance):
         solver_instance.solve()
         values = solver_instance.get_var_values()
+        assert solver_instance.get_var_values([]) == {}
         assert approx(values["x1"], 2.0, atol=1e-6)
         assert approx(values["x2"], 2.0, atol=1e-6)
 
@@ -90,6 +91,7 @@ class BaseTestSolver:
 
     def test_get_var_coefs(self, solver_instance):
         coefs = solver_instance.get_var_coefs()
+        assert solver_instance.get_var_coefs([]) == {}
         assert coefs == {'x1': [1.0, 2.0, 1.0, 0.0], 'x2': [2.0, 1.0, 0.0, 1.0]}
 
     def test_get_rhs(self, solver_instance):

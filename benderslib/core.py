@@ -152,7 +152,7 @@ class ProblemBase:
         ---------------
 
         vars : list[str] or None
-            A list of variable names to retrieve values for. If ``None``, retrieves values for all variables
+            Variable names to query. Use ``None`` for all variables or ``[]`` for an empty result.
 
         Returns
         ---------------
@@ -181,7 +181,7 @@ class ProblemBase:
         ---------------
 
         vars : list[str] or None
-            A list of variable names to retrieve coefficients for. If ``None``, retrieves coefficients for all variables.
+            Variable names to query. Use ``None`` for all variables or ``[]`` for an empty result.
 
         Returns
         ---------------

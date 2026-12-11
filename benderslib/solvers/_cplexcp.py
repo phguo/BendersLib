@@ -96,7 +96,7 @@ class CplexCP(SolverCPBase):
     def get_var_values(self, vars: list[str] | None = None) -> dict[str, float]:
         if not self._solution:
             return {}
-        vars_to_get = vars or self._all_vars
+        vars_to_get = self._all_vars if vars is None else vars
         res = {var_name: self._solution.get_value(self._vars_map[var_name]) for var_name in vars_to_get}
         return res
 

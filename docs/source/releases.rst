@@ -35,6 +35,8 @@ v0.6.2 (Beta) - Forthcoming
 
 -   Fix GitHub API rate limits in documentation builds
     (`#67 <https://github.com/phguo/BendersLib/pull/67>`_).
+-   Fix variable queries with empty selections
+    (`#66 <https://github.com/phguo/BendersLib/pull/66>`_).
 -   Fix Gurobi infeasible-QP ray extraction
     (`#64 <https://github.com/phguo/BendersLib/pull/64>`_).
 -   Fix single-subproblem estimators in multi-cut mode
