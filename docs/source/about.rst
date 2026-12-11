@@ -37,7 +37,7 @@ who holds a PhD in Management Science and Engineering
 from Nanjing University of Aeronautics and Astronautics (NUAA), China.
 
 *Contributions to BendersLib are welcome! If you would like to contribute, please visit*
-:doc:`manual/contribution` *for more information.*
+`the contributing guide <https://github.com/phguo/BendersLib/blob/develop/CONTRIBUTING.md>`_ *for more information.*
 
 .. contributors:: phguo/BendersLib
     :avatars:

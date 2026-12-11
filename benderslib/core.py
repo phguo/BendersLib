@@ -20,7 +20,7 @@ from .utils import normalize_cut
 from .errors import (
     BendersSolverError, UnboundedMasterError, UnexpectedMasterStatusError,
     UnexpectedSubStatusError, UnsupportedCutError, MismatchedProbabilityError,
-    ReservedVariableNameError,
+    ReservedVariableNameError, EmptySubProblemsError,
 )
 
 
@@ -773,6 +773,8 @@ class SubProblems:
     ):
         self.sub_problems = list(sub_problems)
         """A list of :class:`SubProblem` or :class:`LogicBasedSubProblem` instances."""
+        if not self.sub_problems:
+            raise EmptySubProblemsError()
         self.prob = [1.0 / len(self.sub_problems)] * len(self.sub_problems) if prob is None else list(prob)
         """A list of probabilities (weights) associated with subproblem. If ``None``, equal weights are assumed."""
 
@@ -925,6 +927,9 @@ class SubProblems:
                     executor.shutdown(wait=False, cancel_futures=True)
                     break
 
+        for future in futures:
+            if not future.cancelled():
+                future.result()
         self.__update_status()
 
 
@@ -1455,7 +1460,8 @@ class BendersSolver:
         params = params if params is not None else BendersParams()
         master_problem = MasterProblem(master_solver(master_model))
 
-        if isinstance(sub_model, Iterable):
+        # Pyomo models are iterable over components, but represent a single subproblem.
+        if isinstance(sub_model, Iterable) and not callable(getattr(sub_model, "component_data_objects", None)):
             # if len(sub_model) > 1:
             sub_problem = (SubProblem(sub_solver(sub)) for sub in sub_model)
             sub_problem = SubProblems(sub_problem, prob=prob)

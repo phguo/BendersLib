@@ -165,7 +165,6 @@ Contents
    logging.rst
    numerical.rst
    howto.rst
-   contribution.rst
 
 References
 ------------------------------------------------

@@ -12,7 +12,31 @@ Release Notes
     - **Major version zero (0.y.z) is for beta releases. Anything may change at any time.
       The public API should not be considered stable till version 1.y.z.**
 
-v0.6.1 (Beta) - Forthcoming
+v0.6.2 (Beta) - Forthcoming
+------------------------------------
+
+**Added**
+
+-   [docs] Add GitHub-only notices linking to rendered example galleries
+    (`#58 <https://github.com/phguo/BendersLib/pull/58>`_).
+
+**Changed**
+
+-   [docs] Move and expand the contributing guide in CONTRIBUTING.md
+    (`#60 <https://github.com/phguo/BendersLib/pull/60>`_).
+-   [docs] Link example source buttons to local Python scripts
+    (`#59 <https://github.com/phguo/BendersLib/pull/59>`_).
+-   [docs] Link Oracle Mode in the v0.6.0 release introduction
+    (`#57 <https://github.com/phguo/BendersLib/pull/57>`_).
+
+**Fixed**
+
+-   Fix single-subproblem estimators in multi-cut mode
+    (`#63 <https://github.com/phguo/BendersLib/pull/63>`_).
+-   Fix COPT dependency being skipped on Python 3.15+
+    (`#62 <https://github.com/phguo/BendersLib/pull/62>`_).
+
+v0.6.1 (Beta) - 2026-12-09
 ------------------------------------
 
 **Added**
@@ -47,11 +71,23 @@ v0.6.1 (Beta) - Forthcoming
     (`#46 <https://github.com/phguo/BendersLib/pull/46>`_).
 -   Fix propagation of parameters and complicating variables to scenario subproblems
     (`#47 <https://github.com/phguo/BendersLib/pull/47>`_).
+-   Fix CP-SAT objective sense validation for integer and floating-point objectives
+    (`#50 <https://github.com/phguo/BendersLib/pull/50>`_).
+-   Fix loss of Pyomo domain-implied bounds during automatic decomposition
+    (`#51 <https://github.com/phguo/BendersLib/pull/51>`_).
+-   Fix automatic CPLEX decomposition of unnamed linear constraints
+    (`#52 <https://github.com/phguo/BendersLib/pull/52>`_).
+-   Fix empty scenario collection handling
+    (`#53 <https://github.com/phguo/BendersLib/pull/53>`_).
+-   Fix propagation of parallel subproblem exceptions after early infeasibility
+    (`#54 <https://github.com/phguo/BendersLib/pull/54>`_).
+-   Fix handling of single Pyomo subproblem models
+    (`#55 <https://github.com/phguo/BendersLib/pull/55>`_).
 
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
 
-This release introduces Oracle Mode, which combines custom subproblem solving
+This release introduces :ref:`Oracle Mode <manual_oracle>`, which combines custom subproblem solving
 and cut generation in a single interface.
 
 **Added**

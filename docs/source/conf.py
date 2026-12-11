@@ -3,6 +3,9 @@
 import pathlib
 import sys
 
+from docutils import nodes
+from sphinx import addnodes
+
 sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix())
 
 # Configuration file for the Sphinx documentation builder.
@@ -18,7 +21,7 @@ today_year = __import__('datetime').datetime.now().year
 
 project = 'BendersLib'
 author = 'Peng-Hui Guo'
-release = '0.6.0'
+release = '0.6.1'
 copyright = f'2021-{today_year} {author}'
 html_last_updated_fmt = '%Y-%m-%d'
 
@@ -72,6 +75,7 @@ sphinx_gallery_conf = {
     # 'default_thumb_file': 'source/_static/logo.png',
     'examples_dirs': ['../../examples'],
     'gallery_dirs': ['examples'],
+    'show_signature': False,
     # 'download_all_examples': False,
     'capture_repr': ('__repr__', '__str__', '_repr_html_'),
     # 'filename_pattern': r'\.py',
@@ -159,12 +163,14 @@ sphinx_gallery_conf = {
 # }
 
 html_theme = "furo"
+html_show_sphinx = False
 html_title = "BendersLib: A Benders Decomposition Library in Python"
 html_favicon = '_static/icon.ico'
 navy_blue = "#0066CC"
 # nuaa_blue = "#0000ff"
 another_blue = "#0769CF"
 html_theme_options = {
+    "top_of_page_buttons": ["view"],
     "light_logo": "benderslib_t.png",
     "dark_logo": "benderslib_tn.png",
     "sidebar_hide_name": True,
@@ -255,6 +261,39 @@ sitemap_url_scheme = "{link}"
 #     # "path_to_docs": "docs/",
 #     "show_toc_level": 5,
 # }
+
+
+def remove_github_only(app, doctree):
+    # GitHub renders these notices; published documentation omits them.
+    for node in list(doctree.findall(nodes.container)):
+        if 'github-only' in node['classes']:
+            node.parent.remove(node)
+
+
+def gallery_source_link(app, pagename, templatename, context, doctree):
+    """Point each Gallery example's source button to its local Python script.
+
+    Reuse the generated download file instead of showing the generated RST source.
+    """
+    if doctree is None or not pagename.startswith('examples/'):
+        return
+    for container in doctree.findall(nodes.container):
+        if 'sphx-glr-download-python' not in container['classes']:
+            continue
+        reference = next(container.findall(addnodes.download_reference), None)
+        filename = reference.get('filename', '') if reference is not None else ''
+        if filename.endswith('.py'):
+            context['theme_source_view_link'] = context['pathto'](
+                '_downloads/' + filename, True,
+            )
+            # Furo requires a suffix even when the Git extension removes it.
+            context['page_source_suffix'] = '.py'
+            return
+
+
+def setup(app):
+    app.connect('doctree-read', remove_github_only)
+    app.connect('html-page-context', gallery_source_link, priority=800)
 
 
 # def skip_mangled_private_members(app, what, name, obj, skip, options):

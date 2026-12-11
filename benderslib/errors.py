@@ -114,6 +114,12 @@ class UnexpectedSubStatusError(BendersSubError):
     description = "The subproblem solver returned an unexpected status."
 
 
+class EmptySubProblemsError(BendersSubError):
+    """Raised when a scenario collection contains no subproblems."""
+    code = 4002
+    description = "At least one subproblem is required."
+
+
 # Benders Cut Errors
 
 class BendersCutError(BendersError):
