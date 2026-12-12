@@ -26,6 +26,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [docs] Link SCIP dual-value limitations to tracking issue
+    (`#74 <https://github.com/phguo/BendersLib/pull/74>`_).
 -   [docs] Fix contributing guide conventions
     (`#72 <https://github.com/phguo/BendersLib/pull/72>`_).
 -   [ci] Streamline test coverage workflow

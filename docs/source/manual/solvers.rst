@@ -205,9 +205,8 @@ A Benders decomposition variant usually require one or two features to work prop
 
 .. [1] *Here we only use the CP-SAT solver provided by OR-Tools for Constraint Programming (CP).*
 .. [2] *SCIP may return incorrect dual values*
-       (*see* `this discussion <https://stackoverflow.com/a/79562415/6729710>`_ *and*
-       `documentation <https://pyscipopt.readthedocs.io/en/latest/tutorials/constypes.html#constraint-information>`_;
-       *and* `this issue <https://github.com/scipopt/PySCIPOpt/issues/228>`_).
+       (*see* `BendersLib issue #73 <https://github.com/phguo/BendersLib/issues/73>`_
+       *for details, workarounds, and related links*).
        *All-zero dual values are returned when using SCIP in Pyomo.*
 .. [3] *Pyomo is a modeling language. Supported solvers must be installed separately, see*
        :ref:`solver-installation-table` *(by BendersLib),*
