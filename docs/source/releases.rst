@@ -17,6 +17,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Added**
 
+-   [chore] Add GitHub issue templates
+    (`#71 <https://github.com/phguo/BendersLib/pull/71>`_).
 -   [chore] Add a GitHub pull request template
     (`#65 <https://github.com/phguo/BendersLib/pull/65>`_).
 -   [docs] Add GitHub-only notices linking to rendered example galleries
