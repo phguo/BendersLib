@@ -64,7 +64,7 @@ doc = [
     "sphinx-tags>=0.4.0",
     "sphinx_contributors>=0.3.0",
     "sphinx-sitemap>=2.9.0",
-    "benderslib[plot]",
+    "benderslib[plot,all-solvers]",
 ]
 copt = ["coptpy>=8.0.2"]
 cplex = ["cplex>=22.1.2"]
