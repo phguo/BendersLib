@@ -14,7 +14,7 @@ The primary branches are as follows.
 
 - `main`: Contains the latest stable release. Direct commits to this branch are not allowed.
 
-- `develop`: The active development branch. All feature branches are based on this branch.
+- `develop`: The active development branch and the base for most contribution branches.
 
 1. **Fork the Repository**
 
@@ -30,17 +30,17 @@ The primary branches are as follows.
    git remote add upstream https://github.com/phguo/BendersLib.git
    ```
 
-   `origin` points to your fork; `upstream` points to the official repository.
+   `origin` points to your fork, and `upstream` points to the official repository.
 
-3. **Create a Feature Branch**
+3. **Create a Branch**
 
-   Create a new branch for your feature or bugfix. Base your branch on the `develop` branch and follow the [branch naming convention](#branch-names).
+   For most contributions, branch from `develop` and follow the [branch naming convention](#branch-names). This example uses `feat/` for a new feature. Use `fix/` for a bug fix.
 
    ```bash
    git fetch upstream
    git checkout develop
    git merge --ff-only upstream/develop
-   git checkout -b feature/your-feature-name
+   git checkout -b feat/add-solver-interface
    ```
 
    If the fast-forward merge fails because your local `develop` has diverged, resolve the divergence before creating your branch.
@@ -51,7 +51,7 @@ The primary branches are as follows.
 
    ```bash
    git add <files>
-   git commit -m "feat: add some feature"
+   git commit -m "feat: add a solver interface"
    ```
 
 5. **Push to Your Fork**
@@ -59,36 +59,36 @@ The primary branches are as follows.
    Push your changes to your forked repository on GitHub.
 
    ```bash
-   git push origin feature/your-feature-name
+   git push origin feat/add-solver-interface
    ```
 
 6. **Submit a Pull Request**
 
-   Open a pull request from your feature branch to the `develop` branch of the main BendersLib repository. In the pull request description, please explain the changes you have made and why. Review the [CI results](#continuous-integration) and address failures related to your changes.
+   Open a pull request from your fork's branch to `develop` in the upstream BendersLib repository. Use a [Conventional Commit title](#commit-messages) and explain what changed and why in the pull request description. Review the [CI results](#continuous-integration) and address failures related to your changes.
 
 ## Development Environment
 
-BendersLib supports Python 3.10+; Python 3.12 is recommended. In a virtual environment, install the editable package with test and documentation dependencies from the repository root:
+BendersLib supports Python 3.10 and later. Use Python 3.12 for the development setup below, which includes test, documentation, and Gurobi dependencies. Run the command from the repository root in a virtual environment.
 
 ```bash
-pip install -e ".[test,doc,gurobi]"
+python -m pip install -e ".[test,doc,gurobi]"
 ```
 
 Commercial solvers may require a separate runtime and license.
 
 ## Running Tests
 
-Run the full test suite from the repository root:
+Run the test suite from the repository root.
 
 ```bash
 pytest
 ```
 
-Add regression tests for bug fixes and cover new behavior and edge cases. Solver tests need the corresponding dependencies and licenses.
+Add regression tests for bug fixes and cover new behavior and edge cases. Solver tests need the corresponding dependencies and any required licenses. To install the same extras as the coverage workflow, use `python -m pip install -e ".[test,plot,all-solvers]"`.
 
 ## Building Documentation
 
-Build the documentation from the repository root:
+Build the documentation from the repository root.
 
 ```bash
 make -C docs html
@@ -102,7 +102,7 @@ The tracked GitHub Actions workflows cover contribution checks and package relea
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| [codecov.yml](.github/workflows/codecov.yml) | Push, pull request, or manual dispatch | Runs the full test suite on macOS with Python 3.10–3.14 after installing test, plotting, and all solver dependencies; uploads coverage reports to Codecov. |
+| [codecov.yml](.github/workflows/codecov.yml) | Push to `develop` or `main`, pull request, or manual dispatch | Runs the test suite on macOS with Python 3.10–3.14 after installing the test, plotting, and solver extras. Uploads coverage from Python 3.12 to Codecov. |
 | [docs.yml](.github/workflows/docs.yml) | Push, pull request, or manual dispatch | Builds the Sphinx documentation on Ubuntu with Python 3.12, treating warnings as errors. Hosted documentation is published by Read the Docs. |
 | [pypi_test.yml](.github/workflows/pypi_test.yml) | Push to `release/**` or manual dispatch | Creates a temporary development version in the CI working copy, builds and checks distributions, publishes them to TestPyPI, then downloads the exact wheel and tests it on macOS with Python 3.10–3.14 outside the source checkout. |
 | [pypi.yml](.github/workflows/pypi.yml) | Publication of a GitHub Release | Builds distributions, tests the wheel outside the source checkout on macOS with Python 3.10–3.14, and publishes the same artifacts to PyPI only after all release tests pass. |
@@ -124,17 +124,17 @@ Follow [Conventional Branch](https://conventionalbranch.org/) using `<type>/<des
 | `release/` | Release preparation | `release/v0.7.0` |
 | `hotfix/` | Urgent fixes to a stable release | `hotfix/fix-release-metadata` |
 
-Use concise, lowercase descriptions with hyphens between words. Dots are allowed for versions. Do not use spaces, underscores, or AI agent prefixes such as `codex/` or `ai/`. The permanent branches `main` and `develop` keep their existing names. Feature, bugfix, documentation, maintenance, and release branches start from the latest `develop`; hotfix branches start from `main` and must be merged back into both `main` and `develop`.
+Use concise, lowercase descriptions with hyphens between words. Dots are allowed for versions. Do not use spaces, underscores, or AI agent prefixes such as `codex/` or `ai/`. The permanent branches `main` and `develop` keep their existing names. Branches with the `feat/`, `fix/`, `docs/`, `chore/`, and `release/` prefixes start from the latest `develop`. Branches with the `hotfix/` prefix start from `main` and must be merged back into both `main` and `develop`.
 
 ### Commit Messages
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) using:
+Follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format.
 
 ```text
 <type>[optional scope][!]: <description>
 ```
 
-Use `feat` for new features and `fix` for bug fixes. Other common types are `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, and `chore`. An optional scope identifies the affected component, such as `solvers` or `cuts`. Write a short English description in the imperative, such as "add" or "fix", without a final period. Keep each commit focused on one logical change; use a body when the reason needs explanation.
+Use `feat` for new features and `fix` for bug fixes. Other common types are `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, and `chore`. An optional scope identifies the affected component, such as `solvers` or `cuts`. Write a short English description in the imperative, such as "add" or "fix", without a final period. Keep each commit focused on one logical change. Use a commit body when the reason needs explanation.
 
 ```text
 feat(solvers): add a new solver interface
