@@ -43,6 +43,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   [docs] Fix placeholder solver descriptions in API documentation
+    (`#76 <https://github.com/phguo/BendersLib/pull/76>`_).
 -   Fix GitHub API rate limits in documentation builds
     (`#67 <https://github.com/phguo/BendersLib/pull/67>`_).
 -   Fix variable queries with empty selections
