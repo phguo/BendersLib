@@ -3,6 +3,7 @@
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
 import itertools
+import math
 import time
 import copy
 from abc import ABC, abstractmethod
@@ -20,7 +21,7 @@ from .utils import normalize_cut
 from .errors import (
     BendersSolverError, UnboundedMasterError, UnexpectedMasterStatusError,
     UnexpectedSubStatusError, UnsupportedCutError, MismatchedProbabilityError,
-    ReservedVariableNameError, EmptySubProblemsError,
+    ReservedVariableNameError, EmptySubProblemsError, InvalidWeightError,
 )
 
 
@@ -734,7 +735,7 @@ class SubProblems:
     sub_problems : list[SubProblem | LogicBasedSubProblem]
         A list of :class:`SubProblem` or :class:`LogicBasedSubProblem` instances.
     prob : list[float], optional
-        A list of probabilities (weights) associated with each subproblem.
+        Finite, nonnegative weights for each subproblem. They need not sum to one.
         The length of ``prob`` should match that of ``sub_problems``.
         If ``None``, equal weights are assigned to all subproblems.
         They do not need to sum to 1 and are not normalized.
@@ -746,6 +747,8 @@ class SubProblems:
     ---------------
     MismatchedProbabilityError
         If the number of probabilities (weights) does not match the number of scenarios.
+    InvalidWeightError
+        If any weight is negative or non-finite.
 
     Example
     ---------------
@@ -781,6 +784,8 @@ class SubProblems:
         if len(self.prob) != len(self.sub_problems):
             raise MismatchedProbabilityError(
                 f"Length of <prob>({len(self.prob)}) must match length of <sub_problems>({len(self.sub_problems)}).")
+        if any(p < 0 or not math.isfinite(p) for p in self.prob):
+            raise InvalidWeightError()
 
         self.params: BendersParams | None = params if params is not None else BendersParams()
         """The parameters that can be set by the user (see :class:`BendersParams`)."""
@@ -1427,7 +1432,7 @@ class BendersSolver:
             It also accepts a function with signature ``func(master_problem, sub_problem) -> list[FeasibilityCut]``.
             If ``None``, no feasibility cuts will be added.
         prob : list[float], optional
-            A list of probabilities (or weights) for each subproblem when using multiple subproblems (L-shaped method).
+            Finite, nonnegative weights for multiple subproblems (L-shaped method). They need not sum to one.
         params : BendersParams, optional
             The parameters that can be set by the user (see :class:`BendersParams`).
             If not provided, default parameters will be used.

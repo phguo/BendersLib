@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from benderslib import BendersParams, BendersSolver, CST, SubProblem, SubProblems
-from benderslib.errors import BendersSubError, EmptySubProblemsError, MismatchedProbabilityError
+from benderslib.errors import BendersSubError, EmptySubProblemsError, InvalidWeightError, MismatchedProbabilityError
 
 
 def scenarios():
@@ -16,7 +16,7 @@ def scenarios():
 
 
 @pytest.mark.parametrize("prob, expected", [
-    (None, 5.0), ([2, 1], 13.0), ([0, 1], 7.0), ([-1, 1], 4.0), ([0, 0], 0.0),
+    (None, 5.0), ([2, 1], 13.0), ([0, 1], 7.0), ([0, 0], 0.0),
 ])
 def test_weighted_objective(prob, expected):
     subs = SubProblems(iter(scenarios()), prob=prob)
@@ -32,6 +32,14 @@ def test_mismatched_weights(prob):
     for sub in subs:
         sub.solve.assert_not_called()
         sub.get_obj.assert_not_called()
+
+
+@pytest.mark.parametrize("multi_opti_cut", [False, True])
+@pytest.mark.parametrize("weight", [-1, float("nan"), float("inf"), float("-inf")])
+def test_invalid_weights(weight, multi_opti_cut):
+    params = BendersParams(multi_opti_cut=multi_opti_cut)
+    with pytest.raises(InvalidWeightError):
+        SubProblems(scenarios(), prob=[weight, 1], params=params)
 
 
 def test_weights_are_copied():
