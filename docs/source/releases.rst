@@ -30,6 +30,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Align documentation build triggers with Codecov
+    (`#94 <https://github.com/phguo/BendersLib/pull/94>`_).
 -   [docs] Use keyword arguments in from_models() examples
     (`#90 <https://github.com/phguo/BendersLib/pull/90>`_).
 -   [docs] Clarify cut generator precedence in the annotated Benders method
