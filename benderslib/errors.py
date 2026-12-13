@@ -120,6 +120,12 @@ class EmptySubProblemsError(BendersSubError):
     description = "At least one subproblem is required."
 
 
+class InvalidWeightError(BendersSubError):
+    """Raised when a scenario weight is negative or non-finite."""
+    code = 4003
+    description = "Scenario weights must be finite and nonnegative."
+
+
 # Benders Cut Errors
 
 class BendersCutError(BendersError):

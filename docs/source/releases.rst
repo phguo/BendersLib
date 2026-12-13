@@ -45,6 +45,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix validation of negative and non-finite scenario weights
+    (`#81 <https://github.com/phguo/BendersLib/pull/81>`_).
 -   Fix missing constant and quadratic terms in Gurobi node objectives
     (`#77 <https://github.com/phguo/BendersLib/pull/77>`_).
 -   [docs] Fix placeholder solver descriptions in API documentation
