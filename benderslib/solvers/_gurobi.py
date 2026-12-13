@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
-from gurobipy import Model, GRB
+from gurobipy import Model, GRB, LinExpr, QuadExpr
 
 from ..consts import BendersConsts as CST
 from ._base import SolverBase
@@ -221,14 +221,26 @@ class Gurobi(SolverBase):
 
             # Check whether the node solution is integer feasible.
             vals = [var_vals[var_name] for var_name in self._bin_vars + self._int_vars]
-            is_int = is_all_integer(vals, self.model.Params.IntFeasTol)
+            if not is_all_integer(vals, self.model.Params.IntFeasTol):
+                return float('inf')
 
-            # - Calculate the true objective value of the node solution,
-            #   since Gurobi does not provide a direct method to do so.
-            # - If the node solution is not integer feasible, we set
-            #   the objective value to +infinity, so that the Benders
-            #   upper bound will not be updated.
-            obj = sum(self.model.getVarByName(n).Obj * v for n, v in var_vals.items()) if is_int else float('inf')
+            # Only update the upper bound when we can evaluate the full node objective.
+            if self.model.NumPWLObjVars or self.model.IsMultiObj:
+                return float('inf')
+            objective = self.model.getObjective()
+            linear = objective.getLinExpr() if isinstance(objective, QuadExpr) else objective
+            if not isinstance(linear, LinExpr):
+                return float('inf')
+            obj = linear.getConstant() + sum(
+                linear.getCoeff(i) * var_vals[linear.getVar(i).VarName]
+                for i in range(linear.size())
+            )
+            if isinstance(objective, QuadExpr):
+                obj += sum(
+                    objective.getCoeff(i) * var_vals[objective.getVar1(i).VarName]
+                    * var_vals[objective.getVar2(i).VarName]
+                    for i in range(objective.size())
+                )
 
         else:
             raise BendersCallbackError("Invalid callback where. Expected 'INCUMBENT' or 'NODE'.")
