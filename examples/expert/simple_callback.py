@@ -67,9 +67,11 @@ master_model, complicating_vars = make_master_problem()
 sub_model = make_sub_problem()
 
 BD = ClassicalBenders.from_models(
-    master_model, Gurobi,
-    sub_model, Gurobi,
-    complicating_vars=complicating_vars
+    master_model=master_model,
+    master_solver=Gurobi,
+    sub_model=sub_model,
+    sub_solver=Gurobi,
+    complicating_vars=complicating_vars,
 )
 
 # Turn off console logging

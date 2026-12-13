@@ -185,9 +185,11 @@ demonstrates how to define and register both types of callbacks.
     sub_model = make_sub_problem()
 
     benders = ClassicalBenders.from_models(
-        master_model, Gurobi,
-        sub_model, Gurobi,
-        complicating_vars=complicating_vars
+        master_model=master_model,
+        master_solver=Gurobi,
+        sub_model=sub_model,
+        sub_solver=Gurobi,
+        complicating_vars=complicating_vars,
     )
 
     # Register the callback
