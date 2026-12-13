@@ -43,6 +43,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix missing constant and quadratic terms in Gurobi node objectives
+    (`#77 <https://github.com/phguo/BendersLib/pull/77>`_).
 -   [docs] Fix placeholder solver descriptions in API documentation
     (`#76 <https://github.com/phguo/BendersLib/pull/76>`_).
 -   Fix GitHub API rate limits in documentation builds
