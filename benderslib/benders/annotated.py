@@ -42,8 +42,8 @@ class AnnotatedBenders(BendersSolver):
         The Benders decomposition method to be applied, e.g., :class:`ClassicalBenders`.
         If not provided, the class :class:`BendersSolver` will be used with the optimality
         and feasibility cut generators provided.
-        If provided, parameters ``optimality_cut`` and ``feasibility_cut`` will be ignored,
-        and the default cut generators of the chosen Benders method will be used.
+        Explicitly supplied ``optimality_cut`` and ``feasibility_cut`` generators
+        each override the corresponding default of the chosen Benders method.
     optimality_cut: Type[CutGenerator], optional
         The optimality cut generator to be used in the Benders decomposition.
         If not provided, the default optimality cut generator of the chosen Benders method ``benders`` will be used.
