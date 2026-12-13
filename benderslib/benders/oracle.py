@@ -96,7 +96,7 @@ class OracleBenders(BendersSolver):
 
     @classmethod
     def from_models(cls, *args, **kwargs):
-        raise NotImplementedError("OracleBenders does not have a from_models method.")  # pragma: no cover
+        raise NotImplementedError("OracleBenders does not have a from_models method.")
 
     def __init__(
             self,
@@ -124,4 +124,4 @@ class OracleBenders(BendersSolver):
             return _FuncWrapperOracle(master_problem, oracle, params)
         if inspect.isclass(oracle) and issubclass(oracle, Oracle):
             return oracle(master_problem, params)
-        raise TypeError("Oracle must be a function or an Oracle subclass.")  # pragma: no cover
+        raise TypeError("Oracle must be a function or an Oracle subclass.")
