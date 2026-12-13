@@ -4,6 +4,7 @@
 
 import pytest
 import os
+from benderslib import CST
 from .test_solver_base import BaseTestSolver
 
 try:
@@ -20,6 +21,27 @@ UBD_LP_FILE = os.path.join(os.path.dirname(__file__), "lp_ubd.lp")
 
 @pytest.mark.skipif(not gurobi_available, reason="Gurobi is not installed")
 class TestGurobi(BaseTestSolver):
+
+    @pytest.mark.parametrize("offset, quadratic, x_value, expected", [
+        (-7, False, 1, -2),
+        (7, True, 1, 21),
+        (7, True, 0.5, float("inf")),
+    ])
+    def test_node_objective(self, monkeypatch, offset, quadratic, x_value, expected):
+        with gp.Model() as model:
+            x = model.addVar(vtype=gp.GRB.BINARY, name="x")
+            y = model.addVar(name="y")
+            objective = offset + 2 * x
+            if quadratic:
+                objective += (x + y) * (x + y)
+            model.setObjective(objective)
+            solver = Gurobi(model)
+            solver.add_estimators(["theta"])
+            solver._callback_where = CST.NODE
+            values = {"x": x_value, "y": 2, "theta": 3}
+            monkeypatch.setattr(solver, "_cb_get_var_values", lambda: values)
+
+            assert solver._cb_get_obj() == pytest.approx(expected)
 
     @pytest.fixture
     def solver_instance(self):
