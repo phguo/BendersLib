@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from .test_model_base import BaseTestModel
+from .contracts import BaseTestModel
 
 try:
     import cplex
@@ -35,7 +35,7 @@ class TestCplexModels(BaseTestModel):
                 models.append(model)
                 model.set_log_stream(None)
                 model.set_results_stream(None)
-                model.read(str(Path(__file__).with_name(f"{model_name}.lp")))
+                model.read(str(Path(__file__).parent / "instances" / f"{model_name}.lp"))
                 model.parameters.timelimit.set(30)
             yield tuple(models)
         finally:

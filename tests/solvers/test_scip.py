@@ -4,7 +4,7 @@
 
 import pytest
 import os
-from .test_solver_base import BaseTestSolver
+from .contracts import BaseTestSolver
 
 try:
     from pyscipopt import Model
@@ -42,3 +42,25 @@ class TestScip(BaseTestSolver):
         model = Model()
         model.readProblem(UBD_LP_FILE)
         return Scip(model)
+
+    @pytest.mark.parametrize("method", ["get_dual_values", "get_extreme_ray"])
+    def test_invalid_certificate(self, solver_instance, method):
+        from unittest.mock import Mock
+        from benderslib.errors import BendersBackendError
+        model = Mock()
+        model.getConss.return_value = [object()]
+        model.getDualSolVal.return_value = 1e99
+        model.getDualfarkasLinear.return_value = 1e99
+        solver_instance.model = model
+        with pytest.raises(BendersBackendError, match="invalid"):
+            getattr(solver_instance, method)()
+
+    def test_native_lower_bound(self):
+        model = Model()
+        x = model.addVar(name="x", lb=2)
+        model.setObjective(x)
+        solver = Scip(model)
+        solver.solve()
+        assert solver.get_obj() == pytest.approx(2)
+        rhs, dual = solver.get_rhs(), solver.get_dual_values()
+        assert sum(r*d for r, d in zip(rhs, dual, strict=True)) == pytest.approx(2)

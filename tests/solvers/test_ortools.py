@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
 import pytest
-from .test_solver_base import BaseTestCPSolver
+from .contracts import BaseTestCPSolver
 from benderslib import CST
 from benderslib.errors import BendersNotImplementedError
 

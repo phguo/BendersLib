@@ -91,7 +91,7 @@ jobs:
       - name: Prepare tests outside the source checkout
         run: |
           mkdir -p "$RUNNER_TEMP/installed-tests"
-          cp -R tests examples "$RUNNER_TEMP/installed-tests/"
+          cp -R tests pyproject.toml "$RUNNER_TEMP/installed-tests/"
 
       - name: Verify the installed release and run all tests
         working-directory: ${{ runner.temp }}/installed-tests

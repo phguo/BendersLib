@@ -11,7 +11,8 @@ from benderslib import AnnotatedBenders, BendersParams, ClassicalBenders, CST
 from benderslib.errors import BendersNotImplementedError
 
 
-@pytest.fixture(params=["gurobi", "copt", "cplex", "scip", "pyomo"])
+@pytest.fixture(params=[pytest.param(name, marks=getattr(pytest.mark, name))
+                        for name in ("gurobi", "copt", "cplex", "scip", "pyomo")])
 def objective_model(request, constant):
     """Return an adapter, native model and native linear objective reader."""
     with ExitStack() as resources:

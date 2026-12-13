@@ -77,3 +77,17 @@ def test_shared_params_and_complicating_vars_during_solve(kinds, collection, par
     assert sub_problem.status == CST.OPTIMAL
     for check in checks:
         check.assert_called_once_with()
+
+
+def test_default_and_custom_settings():
+    assert "All default" in str(BendersParams())
+    summary = str(BendersParams(iter_limit=17))
+    assert "iter_limit" in summary and "17" in summary
+    assert "time_limit" not in summary
+
+
+def test_constants_are_read_only():
+    constants = CST()
+    with pytest.raises(AttributeError, match="OPTIMAL"):
+        constants.OPTIMAL = "modified"
+    assert constants.OPTIMAL == CST.OPTIMAL

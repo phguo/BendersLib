@@ -6,7 +6,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from benderslib import MasterProblem
+from benderslib import CST, FeasibilityCut, MasterProblem
+from tests.support.fakes import backend
 from benderslib.errors import BendersMasterError, ReservedVariableNameError
 
 
@@ -58,3 +59,15 @@ def test_estimators_preserve_names_weights_and_bounds(multiple, prob, expected):
 
     solver.add_estimators.assert_called_once_with(expected, prob, -5.0)
     assert master.estimators == expected
+
+
+def test_add_duplicate_remove_and_retry():
+    master = MasterProblem(backend())
+    cut = FeasibilityCut(["x"], [1], 1, CST.GE)
+    name = master.add_cut(cut)
+    assert master.add_cut(FeasibilityCut(["x"], [1], 1, CST.GE)) is None
+    master.solver.add_cut.assert_called_once()
+    master.remove_cut(name)
+    master.solver.remove_cut.assert_called_once_with(name)
+    assert not master.cuts and not master.feasibility_cuts
+    assert master.add_cut(cut) in master.cuts

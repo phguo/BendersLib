@@ -51,11 +51,11 @@ jobs:
 
       - name: Run tests without coverage
         if: matrix.python-version != '3.12'
-        run: pytest --no-cov --durations=20
+        run: python -m pytest -ra --no-cov --durations=20
 
       - name: Run tests and generate coverage report
         if: matrix.python-version == '3.12'
-        run: pytest --cov=benderslib --cov-report=xml --durations=20
+        run: python -m pytest -ra --cov=benderslib --cov-branch --cov-report=xml --cov-report=html --durations=20
 
       - name: Rename coverage report
         if: matrix.python-version == '3.12'
