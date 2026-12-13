@@ -17,6 +17,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Added**
 
+-   [chore] Add a Highlights section to the pull request template
+    (`#91 <https://github.com/phguo/BendersLib/pull/91>`_).
 -   [chore] Add Proposed implementation to issue templates
     (`#83 <https://github.com/phguo/BendersLib/pull/83>`_).
 -   [chore] Add GitHub issue templates
