@@ -69,6 +69,14 @@ jobs:
           path: coverage-${{ matrix.python-version }}.xml
           retention-days: 1
 
+      - name: Upload HTML coverage report
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-html
+          path: htmlcov/
+          retention-days: 7
+
   upload:
     runs-on: ubuntu-latest
     needs: test
