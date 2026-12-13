@@ -26,6 +26,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [docs] Clarify cut generator precedence in the annotated Benders method
+    (`#79 <https://github.com/phguo/BendersLib/pull/79>`_).
 -   [docs] Link SCIP dual-value limitations to tracking issue
     (`#74 <https://github.com/phguo/BendersLib/pull/74>`_).
 -   [docs] Fix contributing guide conventions
