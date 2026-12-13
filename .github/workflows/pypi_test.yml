@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: |
           wheels=("$RUNNER_TEMP"/wheels/*.whl)
-          python -m pip install --index-url https://pypi.org/simple/ "${wheels[0]}[plot,all-solvers,test]" highspy
+          python -m pip install --index-url https://pypi.org/simple/ "${wheels[0]}[plot,all-solvers,test]"
           python -m pip check
 
       - name: Prepare tests outside the source checkout

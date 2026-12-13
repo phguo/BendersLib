@@ -83,7 +83,7 @@ jobs:
               output.write(f"RELEASE_VERSION={metadata['Version']}\n")
           subprocess.run([
               sys.executable, '-m', 'pip', 'install', '--index-url', 'https://pypi.org/simple/',
-              f'{wheel}[plot,all-solvers,test]', 'highspy',
+              f'{wheel}[plot,all-solvers,test]',
           ], check=True)
           PY
           python -m pip check
