@@ -57,7 +57,13 @@ BD = AnnotatedBenders(model, solver=Gurobi, complicating_vars=complicating_vars,
 
 # # Another way: Manually decompose the model and create ClassicalBenders instance
 # master_model, sub_model = AnnotatedBenders.decompose(model, Gurobi, complicating_vars, solver_model=True)
-# BD = ClassicalBenders.from_models(master_model, Gurobi, sub_model, Gurobi, complicating_vars=complicating_vars)
+# BD = ClassicalBenders.from_models(
+#     master_model=master_model,
+#     master_solver=Gurobi,
+#     sub_model=sub_model,
+#     sub_solver=Gurobi,
+#     complicating_vars=complicating_vars,
+# )
 
 # This example works well with the Branch-and-check method, try it!
 BD.params.use_bnc = True
