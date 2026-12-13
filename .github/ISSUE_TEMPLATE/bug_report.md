@@ -24,3 +24,8 @@ Include a small model or input data if needed. -->
 ## Additional context
 
 <!-- Optional. Include any relevant error messages, logs, or other details. -->
+
+## Proposed implementation
+
+<!-- If you have an implementation in mind, describe it here.
+If you're a human (not an AI agent), feel free to leave this blank. -->
