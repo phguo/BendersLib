@@ -11,8 +11,14 @@ from benderslib import AnnotatedBenders, BendersParams, ClassicalBenders, CST
 from benderslib.errors import BendersNotImplementedError
 
 
-@pytest.fixture(params=[pytest.param(name, marks=getattr(pytest.mark, name))
-                        for name in ("gurobi", "copt", "cplex", "scip", "pyomo")])
+def objective_backends(*pyomo_marks):
+    backends = [pytest.param(name, marks=getattr(pytest.mark, name))
+                for name in ("gurobi", "copt", "cplex", "scip")]
+    backends.append(pytest.param("pyomo", marks=(pytest.mark.pyomo, *pyomo_marks)))
+    return pytest.mark.parametrize("objective_model", backends, indirect=True)
+
+
+@pytest.fixture
 def objective_model(request, constant):
     """Return an adapter, native model and native linear objective reader."""
     with ExitStack() as resources:
@@ -96,11 +102,11 @@ def objective_model(request, constant):
             from pyomo.repn import generate_standard_repn
             from benderslib.solvers import Pyomo
 
-            class HighsPyomo(Pyomo):
+            class GurobiPyomo(Pyomo):
                 def __init__(self, model):
-                    super().__init__(model, solver="highs")
+                    super().__init__(model, solver="gurobi_direct")
 
-            solver = HighsPyomo
+            solver = GurobiPyomo
             model = pyo.ConcreteModel()
             model.x = pyo.Var(domain=pyo.Binary, bounds=(0, 1))
             model.y = pyo.Var(domain=pyo.NonNegativeReals)
@@ -140,6 +146,7 @@ def objective_model(request, constant):
         yield solver, model, objective, sense
 
 
+@objective_backends()
 @pytest.mark.parametrize("constant", [7, -7, 0])
 @pytest.mark.parametrize("entrypoint", ["adapter", "native", "wrapped"])
 def test_decomposition_objective_constant(objective_model, constant, entrypoint):
@@ -178,11 +185,10 @@ def test_decomposition_objective_constant(objective_model, constant, entrypoint)
     assert objective(original) == before
 
 
+@objective_backends(pytest.mark.gurobi)
 @pytest.mark.parametrize("constant", [7, -7, 0])
 def test_benders_objective_constant(objective_model, constant):
     solver, original, objective, sense = objective_model
-    if solver.__name__ == "HighsPyomo":
-        pytest.importorskip("highspy")
     before = objective(original)
     bd = AnnotatedBenders(
         original, solver=solver, complicating_vars=["x"], benders=ClassicalBenders,
@@ -197,6 +203,7 @@ def test_benders_objective_constant(objective_model, constant):
     assert objective(original) == before
 
 
+@objective_backends()
 @pytest.mark.parametrize("constant", [7])
 @pytest.mark.parametrize("entrypoint", ["constructor", "master", "sub", "native", "wrapped"])
 def test_maximization_rejected_before_decomposition(objective_model, entrypoint):

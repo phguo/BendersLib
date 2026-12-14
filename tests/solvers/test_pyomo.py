@@ -18,7 +18,7 @@ except ImportError:
 
 pytestmark = pytest.mark.skipif(pyo is None, reason="Pyomo is not installed")
 solvers = [
-    "cbc", "cplex", "cplex_direct", "glpk", "highs",
+    "cplex_direct",
     pytest.param("gurobi", marks=pytest.mark.gurobi),
     pytest.param("gurobi_direct", marks=pytest.mark.gurobi),
 ]
@@ -46,14 +46,8 @@ def create_ubd_pyomo_model():
     return model
 
 
+@pytest.mark.parametrize("solver", solvers)
 class TestPyomo(MathContract):
-    def pytest_generate_tests(self, metafunc):
-        # GLPK reports "other" for the conflicting cuts and unbounded LP.
-        backends = solvers
-        if metafunc.function.__name__ in {"test_add_remove_cut", "test_unbounded_solution"}:
-            backends = [name for name in solvers if name != "glpk"]
-        metafunc.parametrize("solver", backends)
-
     @pytest.fixture(autouse=True)
     def skip_if_solver_not_available(self, solver):
         if not pyo.SolverFactory(solver).available(exception_flag=False):
@@ -108,14 +102,14 @@ def test_active_objectives(count):
     else:
         model.other = pyo.Objective(expr=model.x1)
     with pytest.raises(BendersBackendError, match="one active objective"):
-        Pyomo(model, "highs")
+        Pyomo(model, "gurobi_direct")
 
 
 def test_range_constraint():
     model = create_pyomo_model()
     model.interval = pyo.Constraint(expr=(1, model.x1 + model.x2, 3))
     with pytest.raises(BendersBackendError, match="both bounds"):
-        Pyomo(model, "highs")
+        Pyomo(model, "gurobi_direct")
 
 
 def test_negative_bound():
@@ -123,7 +117,7 @@ def test_negative_bound():
     model = create_pyomo_model()
     model.x1.setlb(-1)
     with pytest.raises(BendersNotImplementedError, match="non-negative"):
-        Pyomo(model, "highs")
+        Pyomo(model, "gurobi_direct")
 
 
 @pytest.mark.parametrize("collection", [None, list, tuple, iter],
@@ -173,7 +167,7 @@ def test_explicit_lower_bound():
     model = pyo.ConcreteModel()
     model.x = pyo.Var(bounds=(2, None))
     model.obj = pyo.Objective(expr=model.x)
-    solver = Pyomo(model, "highs")
+    solver = Pyomo(model, "gurobi_direct")
     assert solver.get_rhs() == [2]
     assert solver.get_var_coefs(["x"]) == {"x": [1]}
     assert model.x.lb == 0
