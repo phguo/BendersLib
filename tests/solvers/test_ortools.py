@@ -8,7 +8,7 @@ from benderslib import CST
 from benderslib.errors import BendersNotImplementedError
 
 try:
-    from ortools.linear_solver import pywraplp
+    from ortools.sat.python import cp_model
     from benderslib.solvers import Ortools
 
     ortools_available = True
@@ -21,7 +21,6 @@ class TestOrtools(BaseTestCPSolver):
 
     @pytest.fixture
     def solver_instance(self):
-        from ortools.sat.python import cp_model
         model = cp_model.CpModel()
 
         # Below is an equivalent CP formulation of "lp.lp"
@@ -53,7 +52,6 @@ class TestOrtools(BaseTestCPSolver):
 
     @pytest.fixture
     def infeasible_solver_instance(self):
-        from ortools.sat.python import cp_model
         model = cp_model.CpModel()
 
         # Below is an equivalent CP formulation of "lp.lp"
@@ -90,8 +88,6 @@ class TestOrtools(BaseTestCPSolver):
 
     @pytest.mark.parametrize('coefficient', [1, 0.5])
     def test_maximize_rejected(self, coefficient):
-        from ortools.sat.python import cp_model
-
         model = cp_model.CpModel()
         x = model.new_int_var(0, 3, 'x')
         model.maximize(coefficient * x)
@@ -100,8 +96,6 @@ class TestOrtools(BaseTestCPSolver):
 
     @pytest.mark.parametrize('coefficient', [None, 1, 0.5])
     def test_minimize_and_satisfaction(self, coefficient):
-        from ortools.sat.python import cp_model
-
         model = cp_model.CpModel()
         x = model.new_int_var(1, 3, 'x')
         if coefficient is not None:
