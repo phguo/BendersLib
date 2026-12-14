@@ -4,7 +4,6 @@
 
 import pytest
 import os
-import sys
 from .contracts import BaseTestSolver
 
 from benderslib.solvers import Cplex
@@ -16,11 +15,6 @@ except ImportError:
 
 LP_FILE = os.path.join(os.path.dirname(__file__), "lp.lp")
 UBD_LP_FILE = os.path.join(os.path.dirname(__file__), "lp_ubd.lp")
-
-pytestmark = pytest.mark.skipif(
-    sys.version_info >= (3, 13) and sys.version_info < (3, 14),
-    reason="GitHub Actions failed with CPLEX on Python 3.13."
-)
 
 
 @pytest.mark.skipif(cplex is None, reason="CPLEX is not installed")

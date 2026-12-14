@@ -3,7 +3,6 @@
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
 from pathlib import Path
-import sys
 
 import pytest
 
@@ -16,12 +15,6 @@ try:
     cplex_available = True
 except ImportError:
     cplex_available = False
-
-
-pytestmark = pytest.mark.skipif(
-    (3, 13) <= sys.version_info < (3, 14),
-    reason="GitHub Actions failed with CPLEX on Python 3.13.",
-)
 
 
 @pytest.mark.skipif(not cplex_available, reason="CPLEX is not installed")
