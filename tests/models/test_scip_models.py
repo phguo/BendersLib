@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from .test_model_base import BaseTestModel
+from .contracts import BaseTestModel
 
 try:
     from pyscipopt import Model
@@ -27,7 +27,7 @@ class TestScipModels(BaseTestModel):
                 model = Model()
                 models.append(model)
                 model.hideOutput()
-                model.readProblem(str(Path(__file__).with_name(f"{model_name}.lp")))
+                model.readProblem(str(Path(__file__).parent / "instances" / f"{model_name}.lp"))
                 model.setRealParam("limits/time", 30)
             yield tuple(models)
         finally:

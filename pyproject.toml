@@ -46,11 +46,17 @@ exclude = ["docs*", "examples*", "tests*"]
 [tool.setuptools]
 package-data = { "benderslib" = [] }
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["fast: independent of solver and plotting extras"]
+
 [tool.coverage.run]
 source = ["benderslib"]
+branch = true
 
 [tool.coverage.report]
-exclude_also = ['^[ \t]*raise\b']
+precision = 2
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.10.5"]

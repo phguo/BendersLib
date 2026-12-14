@@ -139,3 +139,20 @@ class BaseTestModel:
         bd.solve()
         assert bd.master_problem.status == CST.INFEASIBLE
         assert bd.result.status == CST.INFEASIBLE
+
+    @pytest.mark.bnc
+    @pytest.mark.parametrize("fractional", [False, True])
+    @pytest.mark.parametrize("model_name", ["bd_facility"])
+    def test_branch_and_check(self, model_name, model_pair, solver_class, fractional):
+        direct, model = model_pair
+        snapshot = self.snapshot_model(model)
+        expected = self.solve_direct(direct)
+        bd = AnnotatedBenders(model, solver_class, ["open1", "open2"],
+                              benders=ClassicalBenders,
+                              params=BendersParams(use_bnc=True, bnc_frac_sol=fractional,
+                                                   time_limit=15, iter_limit=100))
+        bd.solve()
+        assert expected == pytest.approx(21)
+        assert bd.result.status == CST.OPTIMAL
+        assert bd.result.obj == pytest.approx(expected)
+        self.check_solution(snapshot, bd.result.solution, bd.result.obj)

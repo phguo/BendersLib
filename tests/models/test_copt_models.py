@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from .test_model_base import BaseTestModel
+from .contracts import BaseTestModel
 
 try:
     import coptpy as cp
@@ -28,7 +28,7 @@ class TestCoptModels(BaseTestModel):
                 model = env.createModel()
                 models.append(model)
                 model.setParam(cp.COPT.Param.Logging, 0)
-                model.readLp(str(Path(__file__).with_name(f"{model_name}.lp")))
+                model.readLp(str(Path(__file__).parent / "instances" / f"{model_name}.lp"))
                 model.setParam(cp.COPT.Param.TimeLimit, 30)
             yield tuple(models)
         finally:

@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
 import pytest
-from .test_solver_base import BaseTestCPSolver
+from .contracts import BaseTestCPSolver
 
 try:
     from docplex.cp.model import CpoModel
@@ -69,3 +69,20 @@ class TestCplexCP(BaseTestCPSolver):
         }
 
         return CplexCP(model, vars_map, cons_vars)
+
+    def test_satisfaction(self):
+        model = CpoModel()
+        x = model.integer_var(min=0, max=1, name="x")
+        model.add(x == 1)
+        solver = CplexCP(model, {"x": x}, {})
+        solver.solve()
+        assert solver.get_obj() == 0
+        assert solver.get_var_values() == {"x": 1}
+
+    def test_maximization(self):
+        from benderslib.errors import BendersNotImplementedError
+        model = CpoModel()
+        x = model.integer_var(min=0, max=1, name="x")
+        model.maximize(x)
+        with pytest.raises(BendersNotImplementedError):
+            CplexCP(model, {"x": x}, {})

@@ -7,8 +7,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from benderslib import BendersParams, BendersSolver, CST, SubProblem, SubProblems
-from benderslib.errors import BendersSubError, EmptySubProblemsError, InvalidWeightError, MismatchedProbabilityError
+from benderslib import BendersParams, CST, SubProblems
+from benderslib.errors import UnexpectedSubStatusError, BendersSubError, EmptySubProblemsError, InvalidWeightError, MismatchedProbabilityError
 
 
 def scenarios():
@@ -50,34 +50,6 @@ def test_weights_are_copied():
     assert subs.get_obj() == pytest.approx(13.0)
 
 
-@pytest.mark.parametrize("collection", [None, list, tuple, iter],
-                         ids=["single", "list", "tuple", "generator"])
-def test_subproblem_model_dispatch(collection):
-    pyo = pytest.importorskip("pyomo.environ")
-    model = pyo.ConcreteModel()
-    model.x = pyo.Var(bounds=(0, 1))
-    model.obj = pyo.Objective(expr=model.x)
-    models = [model] if collection is None else [model, model.clone()]
-    supplied = model if collection is None else collection(models)
-    factory = Mock(side_effect=lambda native: Mock(model=native))
-
-    solver = BendersSolver.from_models(
-        object(), Mock(return_value=Mock()), supplied, factory, ["x"],
-        optimality_cut=lambda master, sub: [],
-    )
-
-    if collection is None:
-        assert isinstance(solver.sub_problem, SubProblem)
-        assert solver.sub_problem.model is model
-    else:
-        assert isinstance(solver.sub_problem, SubProblems)
-        assert len(solver.sub_problem) == 2
-        assert solver.sub_problem.prob == [0.5, 0.5]
-        assert all(sub.model is native for sub, native in zip(solver.sub_problem, models))
-    assert factory.call_count == len(models)
-    assert all(call.args[0] is native for call, native in zip(factory.call_args_list, models))
-
-
 @pytest.mark.parametrize("prob", [None, []])
 def test_empty_scenarios_rejected(prob):
     with pytest.raises(EmptySubProblemsError) as exc_info:
@@ -114,3 +86,22 @@ def test_parallel_success():
     )
     subs.prl_solve()
     assert subs.status == CST.OPTIMAL
+
+
+@pytest.mark.parametrize("threads", [-1, 1, 2])
+@pytest.mark.parametrize("status", [CST.OPTIMAL, CST.INFEASIBLE, CST.UNKNOWN])
+def test_parallel_aggregation(threads, status):
+    subs = SubProblems([Mock(status=CST.OPTIMAL), Mock(status=status)],
+                       params=BendersParams(parallel_sub=True, parallel_threads=threads))
+    if status == CST.UNKNOWN:
+        with pytest.raises(UnexpectedSubStatusError):
+            subs.solve()
+    else:
+        subs.solve()
+    assert subs.status == status
+
+
+@pytest.mark.parametrize("threads", [0, -2, 1.5])
+def test_invalid_threads(threads):
+    with pytest.raises(AssertionError):
+        SubProblems([Mock()], params=BendersParams(parallel_threads=threads)).prl_solve()

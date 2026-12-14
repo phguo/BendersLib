@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from .test_model_base import BaseTestModel
+from .contracts import BaseTestModel
 
 try:
     import gurobipy as gp
@@ -25,7 +25,7 @@ class TestGurobiModels(BaseTestModel):
         with gp.Env(params={"OutputFlag": 0}) as env:
             try:
                 for _ in range(2):
-                    model = gp.read(str(Path(__file__).with_name(f"{model_name}.lp")), env=env)
+                    model = gp.read(str(Path(__file__).parent / "instances" / f"{model_name}.lp"), env=env)
                     models.append(model)
                     model.Params.TimeLimit = 30
                 yield tuple(models)
