@@ -30,6 +30,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [test] Re-enable CPLEX tests on Python 3.13
+    (`#95 <https://github.com/phguo/BendersLib/pull/95>`_).
 -   [ci] Align documentation build triggers with Codecov
     (`#94 <https://github.com/phguo/BendersLib/pull/94>`_).
 -   [test] Refactor the test suite and improve CI coverage
