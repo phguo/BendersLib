@@ -3,7 +3,6 @@
 # Copyright (c) 2021-2026 Peng-Hui Guo <m@guo.ph>
 
 from contextlib import ExitStack
-import sys
 
 import pytest
 
@@ -58,8 +57,6 @@ def objective_model(request, constant):
                 }
 
         elif request.param == "cplex":
-            if (3, 13) <= sys.version_info < (3, 14):
-                pytest.skip("GitHub Actions failed with CPLEX on Python 3.13.")
             cp = pytest.importorskip("cplex")
             from benderslib.solvers import Cplex
 
