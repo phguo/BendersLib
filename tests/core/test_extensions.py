@@ -1,8 +1,11 @@
+import sys
+from importlib.util import module_from_spec
+
 import pytest
 
 import benderslib as bl
+import benderslib.solvers as solvers
 from benderslib.errors import UnsupportedCutError
-from benderslib.solvers import _create_placeholder_solver
 from tests.support.fakes import scripted
 
 
@@ -12,10 +15,28 @@ def test_public_exports():
         assert getattr(bl, name) is not None
 
 
-def test_absent_solver():
-    unavailable = _create_placeholder_solver("Missing", "install optional backend")
-    with pytest.raises(ImportError, match="install optional backend"):
+@pytest.mark.parametrize("name, package", [
+    ("Gurobi", "gurobipy"),
+    ("Copt", "coptpy"),
+    ("Pyomo", "pyomo"),
+    ("Scip", "pyscipopt"),
+    ("Cplex", "cplex"),
+    ("Ortools", "ortools"),
+    ("CplexCP", "docplex"),
+])
+def test_absent_solver(monkeypatch, name, package):
+    original = getattr(solvers, name)
+    monkeypatch.setitem(sys.modules, f"benderslib.solvers._{name.lower()}", None)
+
+    # Run the imports in a fresh namespace without reloading the shared module.
+    spec = solvers.__spec__
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    unavailable = getattr(module, name)
+    with pytest.raises(ImportError, match=f"pip install {package}"):
         unavailable(None)
+    assert getattr(solvers, name) is original
 
 
 def test_invalid_generator():
