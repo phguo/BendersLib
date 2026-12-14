@@ -2,14 +2,16 @@
 
 ## Run tests
 
-Run commands from the repository root. For fast checks, only the test dependencies are required.
+Run commands from the repository root.
+
+**Fast tests** check the core framework, callbacks, cuts and utilities without installing solvers or plotting libraries.
 
 ```bash
 python -m pip install -e ".[test]"
 python -m pytest -m fast
 ```
 
-For the full suite, install the plotting and solver extras.
+**The full suite** includes all fast tests plus plotting, solver integration and end-to-end checks of Benders methods against reference models.
 
 ```bash
 python -m pip install -e ".[test,plot,all-solvers]"
