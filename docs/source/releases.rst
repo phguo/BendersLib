@@ -15,6 +15,12 @@ Release Notes
 v0.6.2 (Beta) - Forthcoming
 ------------------------------------
 
+**Highlights**
+
+This release focuses on bug fixes and reliability improvements.
+It also refactors the test suite, streamlines CI workflows, and
+improves documentation and contribution guidelines.
+
 **Added**
 
 -   [chore] Add a Highlights section to the pull request template
@@ -79,6 +85,13 @@ v0.6.2 (Beta) - Forthcoming
 v0.6.1 (Beta) - 2026-12-09
 ------------------------------------
 
+**Highlights**
+
+This release focuses on bug fixes and reliability improvements.
+Non-finite values in JSON results are now exported as ``null``
+instead of ``NaN``, ``Infinity``, or ``-Infinity`` to comply
+with the JSON standard.
+
 **Added**
 
 -   [ci] Add release wheel tests before publishing to PyPI
@@ -127,8 +140,11 @@ v0.6.1 (Beta) - 2026-12-09
 v0.6.0 (Beta) - 2026-11-08
 ------------------------------------
 
-This release introduces :ref:`Oracle Mode <manual_oracle>`, which combines custom subproblem solving
-and cut generation in a single interface.
+**Highlights**
+
+This release introduces :ref:`Oracle Mode <manual_oracle>`, which
+combines custom subproblem solving and cut generation in a single
+interface.
 
 **Added**
 
@@ -182,6 +198,11 @@ and cut generation in a single interface.
 
 v0.5.1 (Beta) - 2026-04-29
 -------------------------------------
+
+**Highlights**
+
+This release makes ``matplotlib`` an optional dependency, simplifies
+installation, and adds citation metadata.
 
 **Added**
 
