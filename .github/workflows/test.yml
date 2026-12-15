@@ -1,4 +1,4 @@
-name: Test Coverage
+name: Tests and Coverage
 
 on:
   push:

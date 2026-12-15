@@ -102,12 +102,12 @@ The tracked GitHub Actions workflows cover contribution checks and package relea
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| [codecov.yml](.github/workflows/codecov.yml) | Push to `develop` or `main`, pull request, or manual dispatch | Runs the test suite on macOS with Python 3.10–3.14 after installing the test, plotting, and solver extras. Uploads coverage from Python 3.12 to Codecov. |
+| [test.yml](.github/workflows/test.yml) | Push to `develop` or `main`, pull request, or manual dispatch | Runs the test suite on macOS with Python 3.10–3.14 after installing the test, plotting, and solver extras. Uploads coverage from Python 3.12 to Codecov. |
 | [docs.yml](.github/workflows/docs.yml) | Push, pull request, or manual dispatch | Builds the Sphinx documentation on Ubuntu with Python 3.12, treating warnings as errors. Hosted documentation is published by Read the Docs. |
 | [pypi_test.yml](.github/workflows/pypi_test.yml) | Push to `release/**` or manual dispatch | Creates a temporary development version in the CI working copy, builds and checks distributions, publishes them to TestPyPI, then downloads the exact wheel and tests it on macOS with Python 3.10–3.14 outside the source checkout. |
 | [pypi.yml](.github/workflows/pypi.yml) | Publication of a GitHub Release | Builds distributions, tests the wheel outside the source checkout on macOS with Python 3.10–3.14, and publishes the same artifacts to PyPI only after all release tests pass. |
 
-`codecov.yml` and `docs.yml` provide the routine pull request checks. The `pypi_test.yml` and `pypi.yml` workflows handle release validation and publishing separately.
+`test.yml` and `docs.yml` provide the routine pull request checks. The `pypi_test.yml` and `pypi.yml` workflows handle release validation and publishing separately.
 
 ## Git Conventions
 
