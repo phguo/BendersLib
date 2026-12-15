@@ -127,7 +127,7 @@ Install BendersLib and a solver of your choice (e.g., Gurobi) using pip.
     pip install "benderslib[gurobi]"
 
     python -c "import benderslib as bd; print(bd.__version__)"
-    # Should output "0.6.1"
+    # Should output "0.6.2"
 
 BendersLib enables switching from a standard Mathematical Programming model
 to Benders decomposition with only a few lines of code.
@@ -167,7 +167,7 @@ The output will be similar to the following, showing the Benders decomposition p
 .. code-block:: console
 
     ====================================================================================
-    BendersLib (v0.6.1, Apache-2.0, https://benders.dev) (C) 2021-2026 Peng-Hui Guo
+    BendersLib (v0.6.2, Apache-2.0, https://benders.dev) (C) 2021-2026 Peng-Hui Guo
     ------------------------------------------------------------------------------------
     Benders Decomposition:
      - Method:                  ClassicalBenders
