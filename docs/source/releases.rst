@@ -30,6 +30,8 @@ v0.6.2 (Beta) - Forthcoming
 
 **Changed**
 
+-   [chore] Simplify packaging and test configuration
+    (`#96 <https://github.com/phguo/BendersLib/pull/96>`_).
 -   [test] Re-enable CPLEX tests on Python 3.13
     (`#95 <https://github.com/phguo/BendersLib/pull/95>`_).
 -   [ci] Align documentation build triggers with Codecov
