@@ -12,6 +12,14 @@ Release Notes
     - **Major version zero (0.y.z) is for beta releases. Anything may change at any time.
       The public API should not be considered stable till version 1.y.z.**
 
+v0.6.3 (Beta) - Forthcoming
+------------------------------------
+
+**Added**
+
+-   [ci] Enable weekly Dependabot version updates for GitHub Actions
+    (`#103 <https://github.com/phguo/BendersLib/pull/103>`_).
+
 v0.6.2 (Beta) - 2026-12-16
 ------------------------------------
 
