@@ -97,7 +97,7 @@ jobs:
           path: coverage-reports
 
       - name: Upload Python 3.12 coverage to Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           directory: ./coverage-reports/
