@@ -37,7 +37,6 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://benders.dev"
-Documentation = "https://benders.dev"
 Repository = "https://github.com/phguo/BendersLib"
 Issues = "https://github.com/phguo/BendersLib/issues"
 Changelog = "https://benders.dev/releases.html"
