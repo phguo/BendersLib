@@ -68,10 +68,10 @@ The primary branches are as follows.
 
 ## Development Environment
 
-BendersLib supports Python 3.10 and later. Use Python 3.12 for the development setup below, which includes test, documentation, and Gurobi dependencies. Run the command from the repository root in a virtual environment.
+BendersLib supports Python 3.10 and later. Use Python 3.12 for the development setup below, which includes all solver packages, plotting, testing, documentation, build, and publishing tools. Run the command from the repository root in a virtual environment.
 
 ```bash
-python -m pip install -e ".[test,doc,gurobi]"
+python -m pip install -e ".[dev]"
 ```
 
 Commercial solvers may require a separate runtime and license.

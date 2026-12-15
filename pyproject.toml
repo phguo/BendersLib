@@ -1,7 +1,7 @@
 # pyproject.toml
 
 [build-system]
-requires = ["setuptools>=69.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,6 +10,7 @@ version = "0.6.1"
 description = "A Benders Decomposition Library in Python"
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Peng-Hui Guo", email = "m@guo.ph" },
 ]
@@ -36,42 +37,16 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://benders.dev"
-Repository = "https://github.com/phguo/benderslib"
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["benderslib*"]
-exclude = ["docs*", "examples*", "tests*"]
-
-[tool.setuptools]
-package-data = { "benderslib" = [] }
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--strict-markers"
-markers = ["fast: independent of solver and plotting extras"]
-
-[tool.coverage.run]
-source = ["benderslib"]
-branch = true
-
-[tool.coverage.report]
-precision = 2
+Documentation = "https://benders.dev"
+Repository = "https://github.com/phguo/BendersLib"
+Issues = "https://github.com/phguo/BendersLib/issues"
+Changelog = "https://benders.dev/releases.html"
 
 [project.optional-dependencies]
+# Visualization
 plot = ["matplotlib>=3.10.5"]
-doc = [
-    "sphinx>=9.0.0",
-    "furo>=2025.9.25",
-    "sphinx-copybutton>=0.5.2",
-    "sphinx-gallery>=0.19.0",
-    "sphinxcontrib-mermaid>=1.0.0",
-    "sphinx_inline_tabs>=2025.12.21.14",
-    "sphinx-tags>=0.4.0",
-    "sphinx_contributors>=0.3.0",
-    "sphinx-sitemap>=2.9.0",
-    "benderslib[plot,all-solvers]",
-]
+
+# Solvers
 copt = ["coptpy>=8.0.2"]
 cplex = ["cplex>=22.1.2"]
 cplexcp = ["docplex>=2.31.254"]
@@ -80,13 +55,48 @@ ortools = ["ortools>=9.15.6755"]
 pyomo = ["pyomo>=6.9.5"]
 scip = ["pyscipopt>=6.0.0"]
 all-solvers = ["benderslib[copt,cplex,cplexcp,gurobi,ortools,pyomo,scip]"]
+
+# Documentation
+doc = [
+    "benderslib[plot,all-solvers]",
+    "sphinx>=9.0.0",
+    "furo>=2025.9.25",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-gallery>=0.19.0",
+    "sphinxcontrib-mermaid>=1.0.0",
+    "sphinx-inline-tabs>=2025.12.21.14",
+    "sphinx-tags>=0.4.0",
+    "sphinx-contributors>=0.3.0",
+    "sphinx-sitemap>=2.9.0",
+]
+
+# Testing
 test = [
     "pytest>=8.4.2",
     "pytest-cov>=7.0.0",
-    "tox>=3.28.0",
 ]
+
+# Development
 dev = [
-    "benderslib[test,doc,all-solvers]",
+    "benderslib[doc,test]",
     "build",
     "twine",
 ]
+
+[tool.setuptools.packages.find]
+include = ["benderslib", "benderslib.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers -ra --durations=20"
+markers = ["fast: independent of solver and plotting extras"]
+
+[tool.coverage.run]
+source = ["benderslib"]
+branch = true
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = true
