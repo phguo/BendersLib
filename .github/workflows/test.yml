@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -49,13 +49,18 @@ jobs:
             sysctl -a | grep -E '^(hw\.(model|ncpu|memsize)|machdep\.cpu)'
           fi
 
+      # Keep COPT and Gurobi solves in separate processes to avoid SIGILL on AMD Linux (#70).
       - name: Run tests without coverage
         if: matrix.python-version != '3.12'
-        run: python -m pytest
+        run: |
+          python -m pytest -m "copt"
+          python -m pytest -m "not copt"
 
       - name: Run tests and generate coverage report
         if: matrix.python-version == '3.12'
-        run: python -m pytest --cov --cov-report=xml --cov-report=html
+        run: |
+          python -m pytest -m "copt" --cov --cov-report=
+          python -m pytest -m "not copt" --cov --cov-append --cov-report=xml --cov-report=html
 
       - name: Rename coverage report
         if: matrix.python-version == '3.12'

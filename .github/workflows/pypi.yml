@@ -39,7 +39,7 @@ jobs:
           path: dist/
 
   release-test:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     needs: release-build
     strategy:
       fail-fast: false
@@ -109,7 +109,9 @@ jobs:
           assert location.is_relative_to(Path(sysconfig.get_path('purelib')).resolve()), location
           print(f'Testing {expected} from {location}')
           PY
-          python -m pytest
+          # Keep COPT and Gurobi solves in separate processes to avoid SIGILL on AMD Linux (#70).
+          python -m pytest -m "copt"
+          python -m pytest -m "not copt"
 
   pypi-publish:
     runs-on: ubuntu-latest
