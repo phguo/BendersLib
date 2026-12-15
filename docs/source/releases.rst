@@ -37,7 +37,8 @@ improves documentation and contribution guidelines.
 **Changed**
 
 -   [ci] Isolate COPT tests and restore Linux CI
-    (`#100 <https://github.com/phguo/BendersLib/pull/100>`_).
+    (`#100 <https://github.com/phguo/BendersLib/pull/100>`_,
+    `#101 <https://github.com/phguo/BendersLib/pull/101>`_).
 -   [chore] Simplify packaging and test configuration
     (`#96 <https://github.com/phguo/BendersLib/pull/96>`_).
 -   [test] Re-enable CPLEX tests on Python 3.13
