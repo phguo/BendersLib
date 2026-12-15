@@ -17,9 +17,9 @@ v0.6.2 (Beta) - 2026-12-16
 
 **Highlights**
 
-This release focuses on bug fixes and reliability improvements.
-It also refactors the test suite, streamlines CI workflows, and
-improves documentation and contribution guidelines.
+-   This release focuses on bug fixes and reliability improvements.
+    It also refactors the test suite, streamlines CI workflows, and
+    improves documentation and contribution guidelines.
 
 **Added**
 
@@ -87,10 +87,10 @@ v0.6.1 (Beta) - 2026-12-09
 
 **Highlights**
 
-This release focuses on bug fixes and reliability improvements.
-Non-finite values in JSON results are now exported as ``null``
-instead of ``NaN``, ``Infinity``, or ``-Infinity`` to comply
-with the JSON standard.
+-   This release focuses on bug fixes and reliability improvements.
+    Non-finite values in JSON results are now exported as ``null``
+    instead of ``NaN``, ``Infinity``, or ``-Infinity`` to comply
+    with the JSON standard.
 
 **Added**
 
@@ -142,9 +142,9 @@ v0.6.0 (Beta) - 2026-11-08
 
 **Highlights**
 
-This release introduces :ref:`Oracle Mode <manual_oracle>`, which
-combines custom subproblem solving and cut generation in a single
-interface.
+-   This release introduces :ref:`Oracle Mode <manual_oracle>`, which
+    combines custom subproblem solving and cut generation in a single
+    interface.
 
 **Added**
 
@@ -201,8 +201,8 @@ v0.5.1 (Beta) - 2026-04-29
 
 **Highlights**
 
-This release makes ``matplotlib`` an optional dependency, simplifies
-installation, and adds citation metadata.
+-   This release makes ``matplotlib`` an optional dependency, simplifies
+    installation, and adds citation metadata.
 
 **Added**
 
