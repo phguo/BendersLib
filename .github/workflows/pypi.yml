@@ -109,7 +109,7 @@ jobs:
           assert location.is_relative_to(Path(sysconfig.get_path('purelib')).resolve()), location
           print(f'Testing {expected} from {location}')
           PY
-          python -m pytest -ra tests
+          python -m pytest
 
   pypi-publish:
     runs-on: ubuntu-latest
