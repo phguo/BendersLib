@@ -1,0 +1,58 @@
+name: CodSpeed Benchmarks
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    # BendersBench is private, and repository secrets are unavailable to fork PRs.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PYTHONHASHSEED: '0'
+
+    steps:
+      - name: Checkout BendersLib
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Checkout BendersBench
+        uses: actions/checkout@v7
+        with:
+          repository: phguo/BendersBench
+          ref: f07c9bf3dfdd01476bb9b4cbafdc3282f2e09a04
+          path: BendersBench
+          token: ${{ secrets.BENDERSBENCH_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r BendersBench/requirements.txt
+          python -m pip install -e .
+
+      - name: Run benchmarks
+        uses: CodSpeedHQ/action@v5
+        with:
+          mode: walltime
+          run: >-
+            python -m pytest
+            -c BendersBench/pytest.ini
+            BendersBench/benchmarks
+            --codspeed
+            --codspeed-mode walltime
