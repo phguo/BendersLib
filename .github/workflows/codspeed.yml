@@ -20,6 +20,7 @@ jobs:
       id-token: write
     env:
       PYTHONHASHSEED: '0'
+      BENDERSBENCH_TIME_LIMIT: '30'
 
     steps:
       - name: Checkout BendersLib
@@ -31,7 +32,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: phguo/BendersBench
-          ref: f07c9bf3dfdd01476bb9b4cbafdc3282f2e09a04
+          ref: b95b1ae428928f23cd25d1e1a4697a10275cb438
           path: BendersBench
           token: ${{ secrets.BENDERSBENCH_TOKEN }}
           persist-credentials: false
