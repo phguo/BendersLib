@@ -3,79 +3,6 @@ Quickstart
 
 .. currentmodule:: benderslib
 
-.. _suitable-problem:
-
-Is Benders Decomposition suitable for your problem?
------------------------------------------------------
-
-   "*If an algorithm does particularly well on average for one class of problems then it must do worse on average over the remaining problems.*"
-
-   -- The No Free Lunch (NFL) Theorem [#]_
-
-Benders Decomposition is a powerful technique, but it's not a silver bullet.
-It is designed for a specific class of optimization problems.
-Before investing time in modeling your problem for this framework,
-review this checklist to see if your problem is a good candidate.
-Your problem is likely a good fit for Benders Decomposition if you can answer *yes* to most of the following questions.
-
-* **Does your problem have a decomposable structure?**
-
-  Benders Decomposition is designed for problems where variables can be split into two sets: complicating and subproblem variables.
-  When the complicating variables are fixed to a specific value, the remaining problem should decompose into one
-  or more independent and much simpler subproblems.
-  A :ref:`block-diagonal structure <tutorials-lshaped-block>` connected by a few linking variables is a classic example of this.
-
-* **Does the problem become easy after fixing the complicating variables?**
-
-  The algorithm's performance depends on solving the subproblem(s) quickly.
-  If the subproblem is itself time-consuming, the overall process will be slow.
-  An ideal subproblem is one that can be solved very efficiently,
-  such as Linear Programming, convex Quadratic Programming,
-  or a problem with a special structure like a network flow problem.
-
-* **Are there a small number of high-impact strategic decisions?**
-
-  A good Benders model separates *strategic* from *operational* decisions.
-  The complicating variables should represent the few, high-level strategic choices
-  that are the primary source of combinatorial difficulty
-  (e.g., "which facilities to build?", "which investments to make?").
-  The vast number of remaining variables should represent the
-  operational fallout from those choices (e.g., "how to route products?", "what is the return on the investment?").
-
-* **Is your problem too large for a standard solver?**
-
-  .. important::
-
-     Use a standard solver before trying Benders Decomposition.
-
-  Using a standard mathematical optimization solver for the full problem is often simpler when feasible.
-  Benders decomposition is advantageous when a monolithic model becomes too large to solve directly,
-  leading to out-of-memory errors or prohibitive runtimes.
-  By breaking the problem down, Benders can find high-quality solutions using significantly less memory.
-
-.. tip::
-
-    Problems that can benefit from Benders Decomposition (not exhaustive):
-
-    * **Facility Location**
-
-      * ✅ Facility location problems decompose into facility opening decisions and customer assignment decisions.
-      * ✅ The assignment decisions can typically be formulated with Linear Programming.
-      * ✅ The facility opening decisions are strategic and few in number.
-      * ✅ Large-scale facility location problems can be too big for standard solvers.
-
-    * **Two-stage stochastic programming**
-
-      * ✅ Two-stage stochastic programming problems are naturally decomposable by stage.
-      * 🟨 When the recourse problem is Linear Programming, the subproblems can be solved efficiently.
-      * ✅ The first-stage decisions are typically few and strategic, deciding before uncertainty is revealed.
-      * ✅ Sample Average Approximation based deterministitc equivalent can be huge depending on the number of scenarios.
-
-    * *To be added (after the application examples are completed)*
-
-However, **exceptions exist**, and experimentation is often the best way to determine suitability.
-BendersLib makes this easy.
-
 Step-by-Step Guide
 -----------------------------------------------------
 
@@ -289,6 +216,79 @@ BendersLib follows a set of conventions to ensure consistency and predictability
     defines a direction of unboundedness; if :math:`r` is a valid ray, so is :math:`-r` as they
     describe the same unbounded line. A solver may return either. Both are correct and produce equivalent cuts.
     BendersLib internally ensures consistent signs from all solver backends.
+
+.. _suitable-problem:
+
+Is Benders Decomposition suitable for your problem?
+-----------------------------------------------------
+
+   "*If an algorithm does particularly well on average for one class of problems then it must do worse on average over the remaining problems.*"
+
+   -- The No Free Lunch (NFL) Theorem [#]_
+
+Benders Decomposition is a powerful technique, but it's not a silver bullet.
+It is designed for a specific class of optimization problems.
+Before investing time in modeling your problem for this framework,
+review this checklist to see if your problem is a good candidate.
+Your problem is likely a good fit for Benders Decomposition if you can answer *yes* to most of the following questions.
+
+* **Does your problem have a decomposable structure?**
+
+  Benders Decomposition is designed for problems where variables can be split into two sets: complicating and subproblem variables.
+  When the complicating variables are fixed to a specific value, the remaining problem should decompose into one
+  or more independent and much simpler subproblems.
+  A :ref:`block-diagonal structure <tutorials-lshaped-block>` connected by a few linking variables is a classic example of this.
+
+* **Does the problem become easy after fixing the complicating variables?**
+
+  The algorithm's performance depends on solving the subproblem(s) quickly.
+  If the subproblem is itself time-consuming, the overall process will be slow.
+  An ideal subproblem is one that can be solved very efficiently,
+  such as Linear Programming, convex Quadratic Programming,
+  or a problem with a special structure like a network flow problem.
+
+* **Are there a small number of high-impact strategic decisions?**
+
+  A good Benders model separates *strategic* from *operational* decisions.
+  The complicating variables should represent the few, high-level strategic choices
+  that are the primary source of combinatorial difficulty
+  (e.g., "which facilities to build?", "which investments to make?").
+  The vast number of remaining variables should represent the
+  operational fallout from those choices (e.g., "how to route products?", "what is the return on the investment?").
+
+* **Is your problem too large for a standard solver?**
+
+  .. important::
+
+     Use a standard solver before trying Benders Decomposition.
+
+  Using a standard mathematical optimization solver for the full problem is often simpler when feasible.
+  Benders decomposition is advantageous when a monolithic model becomes too large to solve directly,
+  leading to out-of-memory errors or prohibitive runtimes.
+  By breaking the problem down, Benders can find high-quality solutions using significantly less memory.
+
+.. tip::
+
+    Problems that can benefit from Benders Decomposition (not exhaustive):
+
+    * **Facility Location**
+
+      * ✅ Facility location problems decompose into facility opening decisions and customer assignment decisions.
+      * ✅ The assignment decisions can typically be formulated with Linear Programming.
+      * ✅ The facility opening decisions are strategic and few in number.
+      * ✅ Large-scale facility location problems can be too big for standard solvers.
+
+    * **Two-stage stochastic programming**
+
+      * ✅ Two-stage stochastic programming problems are naturally decomposable by stage.
+      * 🟨 When the recourse problem is Linear Programming, the subproblems can be solved efficiently.
+      * ✅ The first-stage decisions are typically few and strategic, deciding before uncertainty is revealed.
+      * ✅ Sample Average Approximation based deterministitc equivalent can be huge depending on the number of scenarios.
+
+    * *To be added (after the application examples are completed)*
+
+However, **exceptions exist**, and experimentation is often the best way to determine suitability.
+BendersLib makes this easy.
 
 References
 -----------------------------------------------------

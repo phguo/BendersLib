@@ -1,5 +1,6 @@
 .. image:: _static/benderslib.png
    :align: center
+   :class: home-logo
 
 ------
 

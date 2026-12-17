@@ -1,5 +1,10 @@
 {% extends "!page.html" %}
 
+{% block body %}
+  {{ super()|replace('<div class="brand">' ~ docstitle ~ '</div>',
+                     '<div class="brand">' ~ shorttitle ~ '</div>', 1) }}
+{% endblock body %}
+
 {% block footer %}
   {% set years, name = copyright.split(" ", 1) %}
   {% set original %}Copyright &#169; {{ copyright|e }}{% endset %}

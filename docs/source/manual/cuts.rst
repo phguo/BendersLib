@@ -146,8 +146,6 @@ Each one implements a specific logic for generating cuts by overriding the :meth
    Use them with caution in your own custom Benders decomposition unless you are certain that your
    implementation matches one of these variants.
 
-====
-
 .. _manual_custom_cut:
 
 Customization
@@ -288,8 +286,6 @@ It is equivalent to the earlier class-based example.
     :class: seealso
 
     :doc:`../examples/advanced/ilshaped_iis`, :doc:`../examples/advanced/lbbd`, :doc:`../examples/benchmarks/lbbd_location`
-
-====
 
 Attributes & Methods
 -------------------------------------------

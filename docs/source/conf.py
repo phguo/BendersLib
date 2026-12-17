@@ -65,9 +65,7 @@ napoleon_google_docstring = True
 add_module_names = False  # Prepend module name to functions/classes
 add_function_parentheses = True  # Show parentheses for functions
 
-html_css_files = [
-    'custom.css',
-]
+html_css_files = ['custom.css']
 
 from sphinx_gallery.sorting import ExplicitOrder
 
@@ -165,39 +163,37 @@ sphinx_gallery_conf = {
 html_theme = "furo"
 html_show_sphinx = False
 html_title = "BendersLib: A Benders Decomposition Library in Python"
+html_short_title = "BendersLib"
 html_favicon = '_static/icon.ico'
-navy_blue = "#0066CC"
-# nuaa_blue = "#0000ff"
-another_blue = "#0769CF"
 html_theme_options = {
     "top_of_page_buttons": ["view"],
     "light_logo": "benderslib_t.png",
     "dark_logo": "benderslib_tn.png",
     "sidebar_hide_name": True,
     "light_css_variables": {
-        "color-sidebar-link-text--top-level": navy_blue,
-        "color-toc-item-text--active": navy_blue,
-        "color-link": navy_blue,
-        "color-link--visited": "var(--color-link)",
-        "color-link--hover": "var(--color-link)",
-        "color-brand-primary": navy_blue,
-        "color-brand-content": navy_blue,
-        "color-api-name": another_blue,
-        "color-highlighted-background": "yellow",
+        "color-brand-primary": "#0066cc",
+        "color-brand-content": "#005dbb",
+        "color-foreground-primary": "#253044",
+        "color-background-secondary": "#f6f8fb",
+        "color-foreground-border": "#dfe5ed",
     },
-    # "dark_css_variables": {
-    #     "color-sidebar-link-text--top-level": navy_blue,
-    #     "color-toc-item-text--active": navy_blue,
-    #     "color-link": navy_blue,
-    #     "color-link--visited": "var(--color-link)",
-    #     "color-link--hover": "var(--color-link)",
-    #     "color-brand-primary": navy_blue,
-    #     "color-brand-content": navy_blue,
-    #     "color-api-name": another_blue,
-    #     "color-highlighted-background": "yellow",
-    # },
+    "dark_css_variables": {
+        "color-brand-primary": "#88bdff",
+        "color-brand-content": "#88bdff",
+        "color-foreground-primary": "#dce3ee",
+        "color-background-primary": "#12161e",
+        "color-background-secondary": "#1b2230",
+        "color-foreground-border": "#323c4d",
+        "graphic-filter": "invert(1) hue-rotate(180deg)",
+        "graphic-blend": "screen",
+        "mermaid-bar-fill": "#2467b2",
+        "article-text": "var(--color-foreground-primary)",
+        "block-background": "var(--color-background-secondary)",
+        "table-header": "var(--color-background-secondary)",
+        "table-rule": "var(--color-background-border)",
+    },
     "announcement": "This is a "
-                    "<em><a href=\"https://en.wikipedia.org/wiki/Software_release_life_cycle#Beta\">Beta release</a></em>. "
+                    "<a href=\"https://en.wikipedia.org/wiki/Software_release_life_cycle#Beta\">Beta release</a>. "
                     "The API is subject to change, and bugs may be present. "
                     "Do not trust the results without further validation.",
     "footer_icons": [
@@ -294,28 +290,3 @@ def gallery_source_link(app, pagename, templatename, context, doctree):
 def setup(app):
     app.connect('doctree-read', remove_github_only)
     app.connect('html-page-context', gallery_source_link, priority=800)
-
-
-# def skip_mangled_private_members(app, what, name, obj, skip, options):
-#     exclude_list = ['_abc_impl']
-#     if name in exclude_list:
-#         return True  # Skip specific members
-#     if name.startswith('__') and not name.endswith('__'):
-#         return True  # Skip mangled private members
-#     return None  # Use default logic for others
-#
-#
-# def prepend_caution(app, docname, source):
-#     caution_text = """
-# .. attention::
-#     This is an `Alpha version <https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha>`_,
-#     the API may change in future and there might be bugs.
-#     `Bug and feature reports <https://github.com/phguo/BendersLib/issues>`_ are welcome!
-#
-# """
-#     source[0] = caution_text + source[0]
-#
-#
-# def setup(app):
-#     # app.connect('source-read', prepend_caution)
-#     app.connect('autodoc-skip-member', skip_mangled_private_members)
