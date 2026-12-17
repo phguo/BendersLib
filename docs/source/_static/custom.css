@@ -77,6 +77,11 @@ body, body[data-theme] {
 }
 
 /* Typography */
+body {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+}
+
 article {
     --code-font-size: 13px;
     font-size: 16px;
