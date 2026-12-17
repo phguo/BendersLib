@@ -44,8 +44,6 @@ The following diagram illustrates the relationships between the main components 
         SI["Solver Interface"]
         ES["External Solver"]
 
-        style ES fill:#f2f2f2,stroke:#333,stroke-width:1px
-
         BM -- "has" --> MP
         BM -- "has" --> SP
         BM -- "has" --> CG

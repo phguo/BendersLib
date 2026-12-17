@@ -241,9 +241,6 @@ During the iterations, callbacks are triggered by :class:`BendersSolver` at the 
         CustomCallback -- has --> BendersContext
         CustomCallback -- inherits --> CallbackBase
 
-        style BendersSolver fill:#f2f2f2,stroke:#333,stroke-width:1px
-        style CustomCallback fill:white,stroke:#333,stroke-width:1px
-
 .. rubric:: :class:`BendersContext` - Attributes
 
 .. autosummary::

@@ -466,9 +466,6 @@ Users can inherit from :class:`LogicBasedSubProblem` and implement the required 
         SubProblems -. contains .-> SubProblem
         SubProblems -. contains .-> LogicBasedSubProblem
 
-    style SolverBase fill:#f2f2f2,stroke:#333,stroke-width:1px
-    style SolverCPBase fill:#f2f2f2,stroke:#333,stroke-width:1px
-
 *\*Note: Dashed arrows indicate optional relationships, from which exactly one must be selected for each usage.*
 
 Below are the attributes and methods :class:`SubProblem`, :class:`SubProblems`, and :class:`LogicBasedSubProblem`.

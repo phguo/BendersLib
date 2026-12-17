@@ -358,11 +358,6 @@ and :class:`CutGenerator` instances to handle their respective functionalities.
         CutGenerator -- uses --> SubProblem
         CutGenerator -- uses --> MasterProblem
 
-        style MasterProblem fill:#f2f2f2,stroke:#333,stroke-width:1px
-        style SubProblem fill:#f2f2f2,stroke:#333,stroke-width:1px
-        style CutGenerator fill:#f2f2f2,stroke:#333,stroke-width:1px
-        style Cut fill:#f2f2f2,stroke:#333,stroke-width:1px
-
 Below are the attributes and methods of the :class:`BendersSolver` class.
 Please refer to :doc:`../api/benders` for the attributes and methods of specific implementations.
 

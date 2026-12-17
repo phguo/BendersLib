@@ -186,7 +186,6 @@ html_theme_options = {
         "color-foreground-border": "#323c4d",
         "graphic-filter": "invert(1) hue-rotate(180deg)",
         "graphic-blend": "screen",
-        "mermaid-bar-fill": "#2467b2",
         "article-text": "var(--color-foreground-primary)",
         "block-background": "var(--color-background-secondary)",
         "table-header": "var(--color-background-secondary)",
