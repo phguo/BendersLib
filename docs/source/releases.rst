@@ -22,11 +22,11 @@ v0.6.3 (Beta) - Forthcoming
 
 **Changed**
 
+-   [docs] Update the Benders customization template
+    (`#110 <https://github.com/phguo/BendersLib/pull/110>`_).
 -   [docs] Refresh the documentation theme
     (`#108 <https://github.com/phguo/BendersLib/pull/108>`_,
     `#109 <https://github.com/phguo/BendersLib/pull/109>`_).
--   [docs] Update the Benders customization template
-    (`#110 <https://github.com/phguo/BendersLib/pull/110>`_).
 
 v0.6.2 (Beta) - 2026-12-16
 ------------------------------------
