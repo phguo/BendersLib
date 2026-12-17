@@ -317,11 +317,6 @@ and the generated ``BendersCut`` is added back to the :class:`MasterProblem`.
         BendersCutGen -- uses --> SubProblem
         BendersCutGen -- uses --> MasterProblem
 
-    style MasterProblem fill:#f2f2f2,stroke:#333,stroke-width:1px
-    style SubProblem fill:#f2f2f2,stroke:#333,stroke-width:1px
-    style BendersCutGen fill:white,stroke:#333,stroke-width:1px
-    style BendersCut fill:white,stroke:#333,stroke-width:1px
-
 *\*Note: Dashed arrows indicate optional relationships, from which exactly one must be selected for each usage.*
 
 Below are the attributes and methods of the :class:`Cut` and :class:`CutGenerator` classes.

@@ -362,7 +362,6 @@ It is inherited from the base class :class:`ProblemBase`, but tailored for maste
     flowchart LR
         MasterProblem --inherits--> ProblemBase
         ProblemBase --uses--> SolverBase
-    style SolverBase fill:#f2f2f2,stroke:#333,stroke-width:1px
 
 .. rubric:: :class:`MasterProblem` - Attributes
 

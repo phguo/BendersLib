@@ -122,16 +122,9 @@ article h5 {
     font-size: 1rem;
 }
 
-/* Adapt light artwork to the active theme without re-rendering diagrams. */
-.home-logo,
-pre.mermaid > svg {
+.home-logo {
     filter: var(--graphic-filter, none);
     mix-blend-mode: var(--graphic-blend, normal);
-}
-
-/* Mermaid's pale bars lose contrast when inverted. */
-pre.mermaid .plot rect {
-    fill: var(--mermaid-bar-fill, #ececff);
 }
 
 /* Table of contents and article links */
