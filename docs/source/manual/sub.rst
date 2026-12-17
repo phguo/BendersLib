@@ -301,8 +301,6 @@ on a :class:`SubProblems` instance, the action is applied to all subproblems it 
 The results are aggregated (e.g., objective values are summed with probabilities).
 To access information for each individual subproblem, you can iterate through the :attr:`~SubProblems.sub_problems` attribute.
 
-====
-
 .. _manual_custom_sub:
 
 Customization
@@ -441,8 +439,6 @@ then using that function as a subproblem in a Benders decomposition algorithm.
 
     See :doc:`../examples/advanced/lbbd_sp` for how to solve multiple subproblems
     with a function, using logic-based Benders decomposition.
-
-====
 
 .. _manual_sub_attributes:
 

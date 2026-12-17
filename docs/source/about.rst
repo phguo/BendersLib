@@ -27,8 +27,6 @@ both researchers and practitioners in Operations Research and related fields.
    * - **Paper**
      -
 
-------
-
 Contributors
 --------------------------------
 
@@ -42,16 +40,12 @@ from Nanjing University of Aeronautics and Astronautics (NUAA), China.
 .. contributors:: phguo/BendersLib
     :avatars:
     :limit: 100
-    :exclude: copilot-swe-agent, Copilot
-
-------
+    :exclude: copilot-swe-agent, Copilot, dependabot[bot]
 
 License
 -----------------------------------
 
 BendersLib is licensed under the `Apache-2.0 License <https://github.com/phguo/BendersLib?tab=Apache-2.0-1-ov-file>`__.
-
-------
 
 Logo
 --------------------------------

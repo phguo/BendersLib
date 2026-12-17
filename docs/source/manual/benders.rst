@@ -333,8 +333,6 @@ variable names to their values when ``sub_obj`` is provided.
       :doc:`benders: lbbd <../_tags/benders-lbbd>`,
       :doc:`benders: oracle <../_tags/benders-oracle>`
 
-====
-
 Attributes & Methods
 -------------------------------------------
 

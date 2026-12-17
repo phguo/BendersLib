@@ -345,8 +345,6 @@ using the :meth:`MasterProblem.get_var_values` method.
     print("Value of x:", x_value['x'])
 
 
-====
-
 .. _manual_master_attributes:
 
 Attributes & Methods

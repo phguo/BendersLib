@@ -74,8 +74,6 @@ Introductions to some of these strategies are provided below.
 Though they are not exhaustive, they serve as examples of
 how BendersLib can be used to implement various acceleration techniques.
 
-------
-
 .. _enhance_warm_start:
 
 Warm Starting
@@ -96,8 +94,6 @@ the effort required to solve the master problem and subproblems can be reduced.
 .. Warm Starting
 .. [#] Bolusani, S., Besançon, M., Gleixner, A., Berthold, T., D’Ambrosio, C., Muñoz, G., Paat, J., & Thomopulos, D. (2024). The MIP Workshop 2023 Computational Competition on reoptimization. Mathematical Programming Computation. https://doi.org/10.1007/s12532-024-00256-w
 
-------
-
 .. _enhance_cut_management:
 
 Cut Management
@@ -115,8 +111,6 @@ By keeping the master problem lean, the overall performance of the algorithm can
 
     This example (:doc:`../examples/expert/cut_pool`) demonstrates how to
     implement cut management in BendersLib using :doc:`../manual/callbacks`.
-
-------
 
 .. _enhance_parallel:
 
@@ -138,8 +132,6 @@ for your specific problem.
     :doc:`../examples/basic/glshaped`, :doc:`../examples/advanced/ilshaped_iis`)
     demonstrate how to enable parallel subproblem solving in BendersLib.
 
-------
-
 CP and Algorithmic Solvers
 ------------------------------
 
@@ -157,8 +149,6 @@ allowing users to seamlessly integrate them for solving subproblems within the B
     This example (:doc:`../examples/benchmarks/lbbd_location`) demonstrates how to
     implement :ref:`customized subproblem solvers <manual_custom_sub>`
     within the :doc:`lbbd` framework using BendersLib.
-
-------
 
 Global Valid Inequalities
 ------------------------------
@@ -184,8 +174,6 @@ Symmetry breaking constraints also fall into this category.
 .. [#] Hooker, J. N. (2019). Logic-based Benders decomposition for large-scale optimization. In J. M. Velásquez-Bermúdez, M. Khakifirooz, & M. Fathi (Eds.), Large Scale Optimization in Supply Chains and Smart Manufacturing: Theory and Applications (pp. 1–26). Springer International Publishing. https://doi.org/10.1007/978-3-030-22788-3_1
 .. [#] Guo, P., & Zhu, J. (2023). Capacity reservation for humanitarian relief: A logic-based Benders decomposition method with subgradient cut. European Journal of Operational Research, 311(3), 942–970. https://doi.org/10.1016/j.ejor.2023.06.006
 
-------
-
 .. _enhance_pareto_optimal_cut:
 
 Pareto-optimal Cut
@@ -210,8 +198,6 @@ Comprehensive reviews on cut selection can be found in the literature review pap
 .. [#] Papadakos, N. (2008). Practical enhancements to the Magnanti–Wong method. Operations Research Letters, 36(4), 444–449. https://doi.org/10.1016/j.orl.2008.01.005
 .. [#] Kaltis, T., & Saharidis, G. K. D. (2026). Literature review on Benders cut selection and a multiple cut generation scheme. INFOR: Information Systems and Operational Research, 64(1), 244–270. https://doi.org/10.1080/03155986.2025.2540205
 
-------
-
 .. _enhance_multi_cut:
 
 Multi-cut Generation
@@ -235,8 +221,6 @@ BendersLib supports this through the
 
 .. [#] Birge, J. R., & Louveaux, F. V. (1988). A multicut algorithm for two-stage stochastic linear programs. European Journal of Operational Research, 34(3), 384–392. https://doi.org/10.1016/0377-2217(88)90159-2
 
-------
-
 .. _enhance_cut_normalization:
 
 Cut Normalization
@@ -257,8 +241,6 @@ divide the cut by the norm of its coefficients.
     - More easily, use the parameters
       :attr:`~benderslib.BendersParams.cut_normalize` and
       :attr:`~benderslib.BendersParams.cut_max_norm`.
-
-------
 
 .. _enhance_trust_region:
 
@@ -283,8 +265,6 @@ method promotes a more stable convergence.
 .. Trust Region Method
 .. [#] Santoso, T., Ahmed, S., Goetschalckx, M., & Shapiro, A. (2005). A stochastic programming approach for supply chain network design under uncertainty. European Journal of Operational Research, 167(1), 96–115. https://doi.org/10.1016/j.ejor.2004.01.046
 
-------
-
 .. _enhance_local_branching:
 
 Local Branching
@@ -306,8 +286,6 @@ and generate different cuts to obtain better lower bounds, which can accelerate 
 .. Local Branching
 .. [#] Fischetti, M., & Lodi, A. (2003). Local branching. Mathematical Programming, 98(1), 23–47. https://doi.org/10.1007/s10107-003-0395-5
 .. [#] Rei, W., Cordeau, J.-F., Gendreau, M., & Soriano, P. (2009). Accelerating Benders Decomposition by Local Branching. INFORMS Journal on Computing, 21(2), 333–345. https://doi.org/10.1287/ijoc.1080.0296
-
-------
 
 .. _enhance_branch_and_check:
 
@@ -335,8 +313,6 @@ and allows for a more efficient exploration of the solution space.
 .. [#] Gendron, B., Scutellà, M. G., Garroppo, R. G., Nencioni, G., & Tavanti, L. (2016). A branch-and-Benders-cut method for nonlinear power design in green wireless local area networks. European Journal of Operational Research, 255(1), 151–162. https://doi.org/10.1016/j.ejor.2016.04.058
 .. [#] Rubin, P. A. (2011, October 9). Benders Decomposition Then and Now. OR in an OB World. https://orinanobworld.blogspot.com/2011/10/benders-decomposition-then-and-now.html
 
-------
-
 .. _enhance_early_stop:
 
 Early Stopping
@@ -353,8 +329,6 @@ true optimal solution is not critical, and a good-enough solution is acceptable.
 
     This example (:doc:`../examples/expert/early_stop`) demonstrates how to implement
     early stopping in BendersLib using :doc:`../manual/callbacks`.
-
-------
 
 References
 ------------------------------

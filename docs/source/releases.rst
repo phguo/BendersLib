@@ -20,6 +20,11 @@ v0.6.3 (Beta) - Forthcoming
 -   [ci] Enable weekly Dependabot version updates for GitHub Actions
     (`#103 <https://github.com/phguo/BendersLib/pull/103>`_).
 
+**Changed**
+
+-   [docs] Refresh the documentation theme
+    (`#108 <https://github.com/phguo/BendersLib/pull/108>`_).
+
 v0.6.2 (Beta) - 2026-12-16
 ------------------------------------
 

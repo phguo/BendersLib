@@ -6,9 +6,8 @@ Benchmarks
     This is the source version. For better formatting, view these examples on
     https://benders.dev/examples/benchmarks/index.html.
 
-- :doc:`../../examples/benchmarks/linear` / :doc:`../../examples/benchmarks/copt_linear`:
-  Stochastic programming problems with integer complicating variables and linear recourse.
-- :doc:`../../examples/benchmarks/integer` / :doc:`../../examples/benchmarks/copt_integer`:
-  Stochastic programming problems with binary complicating variables and integer recourse.
-- :doc:`../../examples/benchmarks/lbbd_location` / :doc:`../../examples/benchmarks/copt_lbbd_location`:
-  Facility location problems with custom subproblem solver and custom cut generator.
+These benchmarks show how to use BendersLib with Gurobi and COPT.
+The stochastic programming examples cover integer complicating variables with linear recourse
+and binary complicating variables with integer recourse.
+The facility location examples show how to combine a :ref:`custom subproblem solver <manual_custom_sub>`
+with a :ref:`custom cut generator <manual_custom_cut>`.

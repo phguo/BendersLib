@@ -263,8 +263,6 @@ while subproblems can be modeled using Constraint Programming to leverage its st
 See the next section on how to create a custom solver interface,
 and see :ref:`Custom Subproblem <manual_custom_sub>` for even simpler ways to use custom solvers for subproblems.
 
-====
-
 .. _manual_custom_solver_interface:
 
 Customization
@@ -304,8 +302,6 @@ and effective template for creating your own custom solver.
 **Contributing solver interfaces to BendersLib is welcome!**
 See the `contributing guide <https://github.com/phguo/BendersLib/blob/develop/CONTRIBUTING.md>`_ for
 how to contribute your custom solver interface to the official repository.
-
-====
 
 Attributes & Methods
 -------------------------------------------
