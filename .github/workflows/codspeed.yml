@@ -59,6 +59,8 @@ jobs:
         uses: CodSpeedHQ/action@v5
         env:
           CODSPEED_WALLTIME_PROFILER: perf
+          # Python 3.12 perf trampolines require frame-pointer unwinding.
+          CODSPEED_WALLTIME_UNWINDING_MODE: fp
           PYTEST_ADDOPTS: ${{ github.event_name == 'pull_request' && '-m "trivial or easy"' || '' }}
         with:
           mode: walltime
