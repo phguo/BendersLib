@@ -17,7 +17,7 @@ v0.6.3 (Beta) - Forthcoming
 
 **Added**
 
--   [ci] Add CodSpeed walltime benchmarks using BendersBench
+-   [ci] Add CodSpeed benchmarks using BendersBench
     (`#112 <https://github.com/phguo/BendersLib/pull/112>`_,
     `#113 <https://github.com/phguo/BendersLib/pull/113>`_).
 -   [ci] Enable weekly Dependabot version updates for GitHub Actions

@@ -59,17 +59,16 @@ jobs:
         timeout-minutes: 5
         uses: CodSpeedHQ/action@v5
         env:
-          CODSPEED_WALLTIME_SAMPLING_RATE: '499'
           # Use the PR source branch (head_ref) or the push/dispatch ref (ref_name).
           # Leave PYTEST_ADDOPTS empty on release/* to run all benchmarks.
           # Otherwise, select only Trivial and Easy.
           PYTEST_ADDOPTS: ${{ !startsWith(github.head_ref || github.ref_name, 'release/') && '-m "trivial or easy"' || '' }}
         with:
-          mode: walltime
+          mode: simulation
           run: >-
             python -u -m pytest -v
             -o faulthandler_timeout=90
             -c BendersBench/pytest.ini
             BendersBench/benchmarks
             --codspeed
-            --codspeed-mode walltime
+            --codspeed-mode simulation
