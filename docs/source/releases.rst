@@ -17,6 +17,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Added**
 
+-   [docs] Add a CodSpeed benchmarks link
+    (`#115 <https://github.com/phguo/BendersLib/pull/115>`_).
 -   [ci] Add CodSpeed benchmarks using BendersBench
     (`#112 <https://github.com/phguo/BendersLib/pull/112>`_,
     `#113 <https://github.com/phguo/BendersLib/pull/113>`_).
