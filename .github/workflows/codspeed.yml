@@ -2,7 +2,7 @@ name: CodSpeed Benchmarks
 
 on:
   push:
-    branches: [develop, main]
+    branches: [develop, main, 'release/*']
     paths:
       - 'benderslib/**'
       - 'pyproject.toml'
@@ -45,10 +45,10 @@ jobs:
           token: ${{ secrets.BENDERSBENCH_TOKEN }}
           persist-credentials: false
 
-      - name: Set up Python 3.12
+      - name: Set up Python 3.13
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.13'
 
       - name: Install dependencies
         run: |
@@ -58,10 +58,10 @@ jobs:
       - name: Run benchmarks
         uses: CodSpeedHQ/action@v5
         env:
-          CODSPEED_WALLTIME_PROFILER: perf
-          # Python 3.12 perf trampolines require frame-pointer unwinding.
-          CODSPEED_WALLTIME_UNWINDING_MODE: fp
-          PYTEST_ADDOPTS: ${{ github.event_name == 'pull_request' && '-m "trivial or easy"' || '' }}
+          # Use the PR source branch (head_ref) or the push/dispatch ref (ref_name).
+          # Leave PYTEST_ADDOPTS empty on release/* to run all benchmarks.
+          # Otherwise, select only Trivial and Easy.
+          PYTEST_ADDOPTS: ${{ !startsWith(github.head_ref || github.ref_name, 'release/') && '-m "trivial or easy"' || '' }}
         with:
           mode: walltime
           run: >-
