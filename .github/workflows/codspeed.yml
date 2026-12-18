@@ -59,6 +59,7 @@ jobs:
         timeout-minutes: 5
         uses: CodSpeedHQ/action@v5
         env:
+          CODSPEED_WALLTIME_SAMPLING_RATE: '499'
           # Use the PR source branch (head_ref) or the push/dispatch ref (ref_name).
           # Leave PYTEST_ADDOPTS empty on release/* to run all benchmarks.
           # Otherwise, select only Trivial and Easy.
