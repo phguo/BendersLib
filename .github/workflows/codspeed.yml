@@ -3,7 +3,15 @@ name: CodSpeed Benchmarks
 on:
   push:
     branches: [develop, main]
+    paths:
+      - 'benderslib/**'
+      - 'pyproject.toml'
+      - '.github/workflows/codspeed.yml'
   pull_request:
+    paths:
+      - 'benderslib/**'
+      - 'pyproject.toml'
+      - '.github/workflows/codspeed.yml'
   workflow_dispatch:
 
 concurrency:
@@ -32,7 +40,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: phguo/BendersBench
-          ref: b95b1ae428928f23cd25d1e1a4697a10275cb438
+          ref: 8ee69593b3717ef3e083254dfd4a5b0846f334bb
           path: BendersBench
           token: ${{ secrets.BENDERSBENCH_TOKEN }}
           persist-credentials: false
@@ -49,6 +57,9 @@ jobs:
 
       - name: Run benchmarks
         uses: CodSpeedHQ/action@v5
+        env:
+          CODSPEED_WALLTIME_PROFILER: perf
+          PYTEST_ADDOPTS: ${{ github.event_name == 'pull_request' && '-m "trivial or easy"' || '' }}
         with:
           mode: walltime
           run: >-
