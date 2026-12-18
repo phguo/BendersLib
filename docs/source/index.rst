@@ -228,7 +228,8 @@ Contents
    :maxdepth: 1
    :hidden:
 
-   Benders.dev <https://benders.dev>
-   BendersLib@GitHub <https://github.com/phguo/BendersLib>
-   BendersLib@PyPI <https://pypi.org/project/BendersLib/>
+   Benchmarks <https://app.codspeed.io/phguo/BendersLib/benchmarks>
    Getting Help <https://github.com/phguo/BendersLib/issues?q=is%3Aissue>
+   Benders.dev <https://benders.dev>
+   GitHub <https://github.com/phguo/BendersLib>
+   PyPI <https://pypi.org/project/BendersLib/>
