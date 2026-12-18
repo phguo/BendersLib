@@ -64,11 +64,11 @@ jobs:
           # Otherwise, select only Trivial and Easy.
           PYTEST_ADDOPTS: ${{ !startsWith(github.head_ref || github.ref_name, 'release/') && '-m "trivial or easy"' || '' }}
         with:
-          mode: simulation
+          mode: walltime
           run: >-
             python -u -m pytest -v
             -o faulthandler_timeout=90
             -c BendersBench/pytest.ini
             BendersBench/benchmarks
             --codspeed
-            --codspeed-mode simulation
+            --codspeed-mode walltime
