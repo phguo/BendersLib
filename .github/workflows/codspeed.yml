@@ -22,7 +22,7 @@ jobs:
   benchmarks:
     # BendersBench is private, and repository secrets are unavailable to fork PRs.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
+    runs-on: codspeed-macro-x64-ryzen-9950x-ubuntu-24-04
     permissions:
       contents: read
       id-token: write
