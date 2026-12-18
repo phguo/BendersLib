@@ -3,19 +3,7 @@ name: Tests and Coverage
 on:
   push:
     branches: [develop, main]
-    paths:
-      - 'benderslib/**'
-      - 'tests/**'
-      - 'pyproject.toml'
-      - 'codecov.yml'
-      - '.github/workflows/test.yml'
   pull_request:
-    paths:
-      - 'benderslib/**'
-      - 'tests/**'
-      - 'pyproject.toml'
-      - 'codecov.yml'
-      - '.github/workflows/test.yml'
   workflow_dispatch:
 
 concurrency:
