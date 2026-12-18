@@ -4,25 +4,7 @@ name: Check Doc Build
 on:
   push:
     branches: [develop, main]
-    paths:
-      - 'benderslib/**'
-      - 'docs/**'
-      - 'examples/**'
-      - '*.md'
-      - 'CITATION.cff'
-      - 'pyproject.toml'
-      - '.readthedocs.yaml'
-      - '.github/workflows/docs.yml'
   pull_request:
-    paths:
-      - 'benderslib/**'
-      - 'docs/**'
-      - 'examples/**'
-      - '*.md'
-      - 'CITATION.cff'
-      - 'pyproject.toml'
-      - '.readthedocs.yaml'
-      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 concurrency:

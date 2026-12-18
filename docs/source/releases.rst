@@ -25,6 +25,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Remove path filters from the documentation and test workflows
+    (`#114 <https://github.com/phguo/BendersLib/pull/114>`_).
 -   [docs] Update the Benders customization template
     (`#110 <https://github.com/phguo/BendersLib/pull/110>`_).
 -   [docs] Refresh the documentation theme
