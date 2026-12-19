@@ -27,6 +27,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Temporarily disable CodSpeed benchmarks on push
+    (`#117 <https://github.com/phguo/BendersLib/pull/117>`_).
 -   [ci] Update the BendersBench revision used by CodSpeed
     (`#116 <https://github.com/phguo/BendersLib/pull/116>`_).
 -   [ci] Remove path filters from the documentation and test workflows
