@@ -40,20 +40,18 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: phguo/BendersBench
-          ref: 8ee69593b3717ef3e083254dfd4a5b0846f334bb
+          ref: f4f440edd62ba60ab083439cc6c0e3496eefcccc
           path: BendersBench
           token: ${{ secrets.BENDERSBENCH_TOKEN }}
           persist-credentials: false
 
-      - name: Set up Python 3.13
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
 
       - name: Install dependencies
         run: |
-          python -m pip install -r BendersBench/requirements.txt
-          python -m pip install -e .
+          uv sync --locked --project BendersBench --no-install-package benderslib
+          uv pip install --python BendersBench/.venv/bin/python --no-deps -e .
 
       - name: Run benchmarks
         timeout-minutes: 5
@@ -66,7 +64,7 @@ jobs:
         with:
           mode: walltime
           run: >-
-            python -u -m pytest -v
+            BendersBench/.venv/bin/python -u -m pytest -v
             -o faulthandler_timeout=90
             -c BendersBench/pytest.ini
             BendersBench/benchmarks
