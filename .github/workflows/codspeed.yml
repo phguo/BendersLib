@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: phguo/BendersBench
-          ref: 8ee69593b3717ef3e083254dfd4a5b0846f334bb
+          ref: f4f440edd62ba60ab083439cc6c0e3496eefcccc
           path: BendersBench
           token: ${{ secrets.BENDERSBENCH_TOKEN }}
           persist-credentials: false
