@@ -17,6 +17,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Added**
 
+-   [chore] Add BendersBench as a Git submodule
+    (`#118 <https://github.com/phguo/BendersLib/pull/118>`_).
 -   [docs] Add a CodSpeed benchmarks link
     (`#115 <https://github.com/phguo/BendersLib/pull/115>`_).
 -   [ci] Add CodSpeed benchmarks using BendersBench
