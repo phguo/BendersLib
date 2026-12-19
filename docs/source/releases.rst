@@ -27,6 +27,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Changed**
 
+-   [ci] Update the BendersBench revision used by CodSpeed
+    (`#116 <https://github.com/phguo/BendersLib/pull/116>`_).
 -   [ci] Remove path filters from the documentation and test workflows
     (`#114 <https://github.com/phguo/BendersLib/pull/114>`_).
 -   [docs] Update the Benders customization template
