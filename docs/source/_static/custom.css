@@ -122,7 +122,8 @@ article h5 {
     font-size: 1rem;
 }
 
-.home-logo {
+.sidebar-logo,
+img.home-logo {
     filter: var(--graphic-filter, none);
     mix-blend-mode: var(--graphic-blend, normal);
 }
