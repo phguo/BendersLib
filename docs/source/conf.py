@@ -164,11 +164,10 @@ html_theme = "furo"
 html_show_sphinx = False
 html_title = "BendersLib: A Benders Decomposition Library in Python"
 html_short_title = "BendersLib"
+html_logo = "_static/benderslib_t.png"
 html_favicon = '_static/icon.ico'
 html_theme_options = {
     "top_of_page_buttons": ["view"],
-    "light_logo": "benderslib_t.png",
-    "dark_logo": "benderslib_tn.png",
     "sidebar_hide_name": True,
     "light_css_variables": {
         "color-brand-primary": "#0066cc",

@@ -29,6 +29,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Changed**
 
+-   [docs] Update logos and unify dark mode styling
+    (`#120 <https://github.com/phguo/BendersLib/pull/120>`_).
 -   [ci] Temporarily disable CodSpeed benchmarks on push
     (`#117 <https://github.com/phguo/BendersLib/pull/117>`_).
 -   [ci] Update the BendersBench revision used by CodSpeed

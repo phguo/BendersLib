@@ -53,17 +53,20 @@ Logo
 .. rubric:: Logo (horizontal, PNG)
 
 .. image:: _static/benderslib.png
+   :class: home-logo
    :align: center
 
 .. rubric:: Logo (horizontal, SVG)
 
 .. image:: _static/benderslib.svg
+   :class: home-logo
    :alt: BendersLib logo
    :align: center
 
 .. rubric:: Logo (vertical, PNG)
 
 .. image:: _static/benderslib_v.png
+   :class: home-logo
    :align: center
    :height: 350px
    :width: 350px
@@ -71,6 +74,7 @@ Logo
 .. rubric:: Logo (vertical, SVG)
 
 .. image:: _static/benderslib_v.svg
+   :class: home-logo
    :alt: BendersLib vertical logo
    :align: center
    :height: 350px
