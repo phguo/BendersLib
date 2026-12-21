@@ -1,6 +1,6 @@
 <div align="center">
 
-![BendersLib Logo](https://raw.githubusercontent.com/phguo/BendersLib/397a53a490f2bbee0cccb3af39d4ee4e9d567301/docs/source/_static/benderslib.png)
+![BendersLib Logo](https://raw.githubusercontent.com/phguo/BendersLib/96e5d49f9d169e5bb23c7aaefd1d13dbf3c7a27c/docs/source/_static/benderslib.png)
 
 [![GitHub Commits](https://img.shields.io/github/last-commit/phguo/benderslib?style=flat-square&logo=github)](https://github.com/phguo/BendersLib)
 [![Codecov](https://img.shields.io/codecov/c/github/phguo/benderslib?style=flat-square&logo=codecov)](https://codecov.io/gh/phguo/BendersLib)
