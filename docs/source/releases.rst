@@ -45,6 +45,11 @@ v0.6.3 (Beta) - Forthcoming
     `#109 <https://github.com/phguo/BendersLib/pull/109>`_,
     `#111 <https://github.com/phguo/BendersLib/pull/111>`_).
 
+**Fixed**
+
+-   [fix] Correct dual values for positive lower bounds in SCIP 10.1
+    (`#123 <https://github.com/phguo/BendersLib/pull/123>`_).
+
 v0.6.2 (Beta) - 2026-12-16
 ------------------------------------
 
