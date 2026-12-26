@@ -47,6 +47,8 @@ v0.6.3 (Beta) - Forthcoming
 
 **Fixed**
 
+-   Fix invalid SCIP extreme rays caused by variable upper bounds
+    (`#124 <https://github.com/phguo/BendersLib/pull/124>`_).
 -   Fix dual values for positive lower bounds in SCIP 10.1
     (`#123 <https://github.com/phguo/BendersLib/pull/123>`_).
 -   [docs] Fix Benders cut links in solver docstrings
