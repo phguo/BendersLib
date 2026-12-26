@@ -43,6 +43,12 @@ class TestScip(BaseTestSolver):
         model.readProblem(UBD_LP_FILE)
         return Scip(model)
 
+    def test_upper_bound_ray_after_unfix(self, solver_instance):
+        solver_instance.fix_vars({"x1": 2, "x2": 2})
+        solver_instance.unfix_vars(["x1", "x2"])
+        self.test_get_extreme_ray_upper_bounds(solver_instance)
+        assert solver_instance.model.getStatus() == "infeasible"
+
     @pytest.mark.parametrize("method", ["get_dual_values", "get_extreme_ray"])
     def test_invalid_certificate(self, solver_instance, method):
         from unittest.mock import Mock

@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 from benderslib import BendersSolver, CST, SubProblem, SubProblems
-from .contracts import MathContract
+from .contracts import DualCases, ExtremeRayContract, MathContract
 
 from benderslib.solvers import Pyomo
 from benderslib.errors import BendersBackendError
@@ -191,6 +191,13 @@ def test_persistent_model_updates():
     solver.remove_cut("fixed_y")
     solver.solve()
     assert solver.get_obj() == pytest.approx(13)
+
+
+@pytest.mark.gurobi
+class TestPyomoPersistent(DualCases, ExtremeRayContract):
+    @pytest.fixture
+    def solver_instance(self):
+        return Pyomo(create_pyomo_model(), "gurobi_persistent")
 
 
 @pytest.mark.gurobi
