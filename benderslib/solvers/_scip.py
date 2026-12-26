@@ -116,6 +116,10 @@ class Scip(SolverBase):
             var = self._vars_map[var_name]
             if lb > 0:
                 self._cons_map[f"__{var_name}_lb"] = self.model.addCons(var >= lb, name=f"__{var_name}_lb")
+                # Keep the lower-bound dual on the explicit constraint, also after unfix_vars().
+                if var.vtype() == 'CONTINUOUS':
+                    self.model.chgVarLb(var, 0)
+                    self._var_bounds[var_name] = (0, ub)
             if ub < self.__SCIP_VAR_UB:
                 self._cons_map[f"__{var_name}_ub"] = self.model.addCons(var <= ub, name=f"__{var_name}_ub")
 
