@@ -45,6 +45,11 @@ v0.6.3 (Beta) - Forthcoming
     `#109 <https://github.com/phguo/BendersLib/pull/109>`_,
     `#111 <https://github.com/phguo/BendersLib/pull/111>`_).
 
+**Fixed**
+
+-   [docs] Fix Benders cut links in solver docstrings
+    (`#122 <https://github.com/phguo/BendersLib/pull/122>`_).
+
 v0.6.2 (Beta) - 2026-12-16
 ------------------------------------
 
