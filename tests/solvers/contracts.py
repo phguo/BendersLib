@@ -5,7 +5,7 @@
 import pytest
 from benderslib.errors import BendersNotImplementedError, MismatchedProbabilityError
 
-from benderslib import BendersConsts as CST
+from benderslib import BendersConsts as CST, FeasibilityCut
 
 
 class BasicContract:
@@ -143,6 +143,55 @@ class LinearContract:
         assert sum(a*b for a, b in zip(ray, infeasible_solver_instance.get_rhs(), strict=True)) < 0
 
 
+class DualCases:
+    @pytest.mark.parametrize("coefs, sense, rhs, expected", [
+        pytest.param([1, 0], CST.LE, 1, [0, 3, 0, 0, -3], id="negative-dual"),
+        pytest.param([0, 2], CST.EQ, 6, [0, 1.5, 0, 0, 0.75], id="scaled-equality"),
+        pytest.param([2, 1], CST.GE, 20, [0, 0, 0, 0, 1.5], id="active-lower-bound"),
+        pytest.param([2, 1], CST.GE, 202, [0, 0, -3, 0, 3], id="active-upper-bound"),
+        pytest.param([1, 1], CST.LE, 10, [1, 1, 0, 0, 0], id="slack-row"),
+    ])
+    def test_get_dual_values_with_cut(self, solver_instance, coefs, sense, rhs, expected):
+        solver = solver_instance
+        solver.add_cut(FeasibilityCut(["x1", "x2"], coefs, rhs, sense), "extra")
+        solver.solve()
+        assert solver.status == CST.OPTIMAL
+        assert solver.get_dual_values() == pytest.approx(expected, abs=1e-6)
+
+    def test_get_dual_values_duplicate_row(self, solver_instance):
+        solver = solver_instance
+        solver.add_cut(FeasibilityCut(["x1", "x2"], [2, 4], 12, CST.GE), "duplicate")
+        solver.solve()
+        assert solver.status == CST.OPTIMAL
+        # The two equivalent rows can share the multiplier in any proportion.
+        first, second, ub1, ub2, duplicate = solver.get_dual_values()
+        assert min(first, duplicate) >= -1e-6
+        assert [first + 2 * duplicate, second, ub1, ub2] == pytest.approx([1, 1, 0, 0], abs=1e-6)
+
+
+class ExtremeRayContract:
+    def test_get_extreme_ray_upper_bounds(self, solver_instance):
+        self.check_ray(solver_instance, [1, 2], CST.GE, 301, [0, 0, 1, 2, -1])
+
+    @pytest.mark.parametrize("coefs, sense, rhs, expected", [
+        pytest.param([2, 4], CST.EQ, 10, [-2, 0, 0, 0, 1], id="scaled-equality"),
+        pytest.param([-4, -2], CST.GE, -10, [0, -2, 0, 0, -1], id="negative-coefficients"),
+    ])
+    def test_get_extreme_ray_with_cut(self, solver_instance, coefs, sense, rhs, expected):
+        self.check_ray(solver_instance, coefs, sense, rhs, expected)
+
+    @staticmethod
+    def check_ray(solver, coefs, sense, rhs, expected):
+        solver.add_cut(FeasibilityCut(["x1", "x2"], coefs, rhs, sense), "conflict")
+        solver.solve()
+        assert solver.status == CST.INFEASIBLE
+        ray = solver.get_extreme_ray()
+        # Normalize by the added row, preserving the certificate's sign.
+        assert abs(ray[-1]) > 0
+        assert [v / abs(ray[-1]) for v in ray] == pytest.approx(expected, abs=1e-6)
+        assert sum(a * b for a, b in zip(ray, solver.get_rhs(), strict=True)) < 0
+
+
 class DecompositionContract:
     def test_make_master_problem(self, solver_instance):
         master_problem = solver_instance.make_master_problem(solver_instance.model, ["x1"])
@@ -153,7 +202,7 @@ class DecompositionContract:
         assert type(sub_problem) == type(solver_instance.model)
 
 
-class MathContract(BasicContract, MPContract, LinearContract, DecompositionContract):
+class MathContract(BasicContract, MPContract, LinearContract, DualCases, DecompositionContract):
     def test_unbounded_solution(self, unbounded_solver_instance):
         unbounded_solver_instance.solve()
         assert unbounded_solver_instance.status == CST.UNBOUNDED
@@ -163,7 +212,7 @@ class MathContract(BasicContract, MPContract, LinearContract, DecompositionContr
             solver_instance.add_estimators(["a", "b"], prob=[1.0])
 
 
-class BaseTestSolver(MathContract, IISContract):
+class BaseTestSolver(MathContract, IISContract, ExtremeRayContract):
     """Native mathematical programming adapters implement IIS extraction."""
 
 

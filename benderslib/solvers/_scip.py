@@ -222,6 +222,23 @@ class Scip(SolverBase):
         cons = self.model.getConss(transformed=False)
         ray = [self.model.getDualfarkasLinear(c) for c in cons]
 
+        if self.__SCIP_INVALID in ray and self.status == CST.INFEASIBLE:
+            # Retry with explicit upper bounds so their Farkas multipliers stay on the rows.
+            copy = Model(sourceModel=self.model, origcopy=True)
+            copy.hideOutput()
+            rows = copy.getConss(transformed=False)
+            by_name = {c.name: c for c in rows}
+            for var in copy.getVars(transformed=False):
+                bound = by_name.get(f"__{var.name}_ub")
+                if bound is None or var.vtype() != "CONTINUOUS":
+                    continue
+                if var.getLbGlobal() < var.getUbGlobal() == copy.getRhs(bound):
+                    copy.chgVarUb(var, None)
+                    copy.setModifiable(bound, True)
+            copy.optimize()
+            if copy.getStatus() == "infeasible":
+                ray = [copy.getDualfarkasLinear(c) for c in rows]
+
         if self.__SCIP_INVALID in ray:
             raise BendersBackendError("SCIP returned an invalid extreme ray with 1e+99.")
 
