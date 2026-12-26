@@ -206,7 +206,7 @@ class SolverBase(ABC):
     def get_dual_values(self) -> list[float]:
         """Get the dual values (shadow prices) of all constraints in the model.
 
-        This is essential for generating :class:`Classical Benders optimality cuts <ClassicalOC>`.
+        This is essential for generating :class:`Classical Benders optimality cuts <benderslib.ClassicalOC>`.
 
         Returns
         ---------------
@@ -225,7 +225,7 @@ class SolverBase(ABC):
     def get_extreme_ray(self) -> list[float]:
         """Get the extreme ray of the model.
 
-        This is essential for generating :class:`Classical Benders feasibility cuts <ClassicalFC>`.
+        This is essential for generating :class:`Classical Benders feasibility cuts <benderslib.ClassicalFC>`.
 
         Returns
         ---------------
